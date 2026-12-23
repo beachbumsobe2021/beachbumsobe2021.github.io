@@ -165,9 +165,18 @@
 
           <!-- Waitlist Signup Form -->
           <div id="waitlist" class="max-w-md mx-auto lg:mx-0 scroll-mt-24">
-            <form id="waitlist-form" class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl bg-zinc-900/90 border border-white/10 shadow-2xl shadow-black/50">
+            <form
+              id="waitlist-form"
+              action="https://formspree.io/f/xgaypyoq"
+              method="POST"
+              class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl bg-zinc-900/90 border border-white/10 shadow-2xl shadow-black/50"
+            >
+              <!-- Hidden fields sent to Formspree -->
+              <input type="hidden" name="craving_vote" id="hero-craving-vote" value="No vote yet" />
+              <input type="hidden" name="source" value="Hero Waitlist" />
               <input
                 type="email"
+                name="email"
                 id="waitlist-email"
                 required
                 placeholder="Enter your email for early access..."
@@ -175,7 +184,8 @@
               />
               <button
                 type="submit"
-                class="px-6 py-3 rounded-xl bg-gradient-to-r from-coral-500 to-pink-500 hover:from-coral-400 hover:to-pink-400 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-coral-500/25 active:scale-95 whitespace-nowrap"
+                id="waitlist-submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-coral-500 to-pink-500 hover:from-coral-400 hover:to-pink-400 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-coral-500/25 active:scale-95 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 Join the Beta Waitlist
               </button>
@@ -185,6 +195,12 @@
             <div id="waitlist-success" class="hidden mt-3 p-3.5 rounded-xl bg-crave-lime/10 border border-crave-lime/30 text-crave-lime text-sm font-medium flex items-center justify-center lg:justify-start gap-2">
               <span>🎉</span>
               <span>You’re on the list! Check your inbox soon for your virtual invite.</span>
+            </div>
+
+            <!-- Error Feedback (Hidden by default) -->
+            <div id="waitlist-error" class="hidden mt-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium flex items-center justify-center lg:justify-start gap-2">
+              <span>⚠️</span>
+              <span id="waitlist-error-text">Something went wrong. Please try again in a moment.</span>
             </div>
 
             <p class="text-xs text-zinc-500 mt-3 flex items-center justify-center lg:justify-start gap-3">
@@ -578,9 +594,44 @@
             <p class="text-sm sm:text-base text-zinc-400 max-w-lg mx-auto mt-3 mb-7">
               Join the <strong class="text-white">CraveGhost</strong> beta waitlist now and be first to unlock virtual menus, $0 receipts, and bite-by-bite relief.
             </p>
-            <a href="#waitlist" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-coral-500 to-pink-500 hover:from-coral-400 hover:to-pink-400 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-coral-500/25 transition-all active:scale-95">
-              Join the CraveGhost Waitlist →
-            </a>
+
+            <!-- Bottom Waitlist Form -->
+            <div class="max-w-md mx-auto">
+              <form
+                id="bottom-waitlist-form"
+                action="https://formspree.io/f/xgaypyoq"
+                method="POST"
+                class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl bg-zinc-900/90 border border-white/10 shadow-2xl shadow-black/50"
+              >
+                <input type="hidden" name="craving_vote" id="bottom-craving-vote" value="No vote yet" />
+                <input type="hidden" name="source" value="Bottom CTA Waitlist" />
+                <input
+                  type="email"
+                  name="email"
+                  id="bottom-waitlist-email"
+                  required
+                  placeholder="Enter your email..."
+                  class="flex-1 bg-transparent px-4 py-3 text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none rounded-xl"
+                />
+                <button
+                  type="submit"
+                  id="bottom-waitlist-submit"
+                  class="px-6 py-3 rounded-xl bg-gradient-to-r from-coral-500 to-pink-500 hover:from-coral-400 hover:to-pink-400 text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-coral-500/25 active:scale-95 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  Join Waitlist →
+                </button>
+              </form>
+
+              <div id="bottom-waitlist-success" class="hidden mt-3 p-3.5 rounded-xl bg-crave-lime/10 border border-crave-lime/30 text-crave-lime text-sm font-medium flex items-center justify-center gap-2">
+                <span>🎉</span>
+                <span>You’re on the list! We’ll email you as soon as beta spots open.</span>
+              </div>
+
+              <div id="bottom-waitlist-error" class="hidden mt-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium flex items-center justify-center gap-2">
+                <span>⚠️</span>
+                <span id="bottom-waitlist-error-text">Something went wrong. Please try again.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -603,29 +654,88 @@
   <!-- Interactive JavaScript -->
   <script>
     // -----------------------------------------
-    // 1. Waitlist Signup Handler
+    // 1. Waitlist Signup Handler (Formspree)
     // -----------------------------------------
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaypyoq';
     let waitlistCount = 2418;
-    const waitlistForm = document.getElementById('waitlist-form');
-    const waitlistEmail = document.getElementById('waitlist-email');
-    const waitlistSuccess = document.getElementById('waitlist-success');
     const heroWaitlistBadge = document.getElementById('hero-waitlist-badge');
     const socialWaitlistCount = document.getElementById('social-waitlist-count');
 
-    waitlistForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const email = waitlistEmail.value.trim();
-      if (!email) return;
+    function wireFormspreeForm({ formId, emailId, submitId, successId, errorId, errorTextId }) {
+      const form = document.getElementById(formId);
+      const emailInput = document.getElementById(emailId);
+      const submitBtn = document.getElementById(submitId);
+      const successBox = document.getElementById(successId);
+      const errorBox = document.getElementById(errorId);
+      const errorText = document.getElementById(errorTextId);
 
-      // Increment visible waitlist counters
-      waitlistCount += 1;
-      const formatted = waitlistCount.toLocaleString();
-      heroWaitlistBadge.textContent = `${formatted} joined`;
-      socialWaitlistCount.textContent = formatted;
+      if (!form) return;
 
-      // Show confirmation state
-      waitlistForm.classList.add('hidden');
-      waitlistSuccess.classList.remove('hidden');
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        // Loading state
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Joining...';
+        errorBox.classList.add('hidden');
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            // Increment visible waitlist counters
+            waitlistCount += 1;
+            const formatted = waitlistCount.toLocaleString();
+            heroWaitlistBadge.textContent = `${formatted} joined`;
+            socialWaitlistCount.textContent = formatted;
+
+            // Show confirmation state
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+          } else {
+            const data = await response.json().catch(() => ({}));
+            errorText.textContent = data.errors && data.errors.length
+              ? data.errors.map(err => err.message).join(', ')
+              : 'Could not save your email right now. Please try again.';
+            errorBox.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        } catch (err) {
+          errorText.textContent = 'Network error. Check your connection and try again.';
+          errorBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      });
+    }
+
+    wireFormspreeForm({
+      formId: 'waitlist-form',
+      emailId: 'waitlist-email',
+      submitId: 'waitlist-submit',
+      successId: 'waitlist-success',
+      errorId: 'waitlist-error',
+      errorTextId: 'waitlist-error-text'
+    });
+
+    wireFormspreeForm({
+      formId: 'bottom-waitlist-form',
+      emailId: 'bottom-waitlist-email',
+      submitId: 'bottom-waitlist-submit',
+      successId: 'bottom-waitlist-success',
+      errorId: 'bottom-waitlist-error',
+      errorTextId: 'bottom-waitlist-error-text'
     });
 
     // -----------------------------------------
@@ -779,6 +889,12 @@
     // 4. Interactive Craving Poll
     // -----------------------------------------
     let hasVoted = false;
+    const pollLabels = {
+      fastfood: 'Late-night Taco Run',
+      sweets: 'Double Cheeseburger & Fries',
+      pizza: 'Pepperoni Pizza',
+      coffee: 'Iced Coffee & Pastries'
+    };
     const pollStats = {
       fastfood: 38,
       sweets: 22,
@@ -791,6 +907,13 @@
         pollStats[choice] += 3;
         hasVoted = true;
       }
+
+      // Store vote inside both Formspree waitlist forms
+      const label = pollLabels[choice] || choice;
+      const heroVoteInput = document.getElementById('hero-craving-vote');
+      const bottomVoteInput = document.getElementById('bottom-craving-vote');
+      if (heroVoteInput) heroVoteInput.value = label;
+      if (bottomVoteInput) bottomVoteInput.value = label;
 
       const total = Object.values(pollStats).reduce((a, b) => a + b, 0);
       const buttons = document.querySelectorAll('.poll-btn');
