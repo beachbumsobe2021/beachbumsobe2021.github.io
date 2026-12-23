@@ -44,7 +44,7 @@
             },
             pop: {
               '0%': { transform: 'scale(1)' },
-              '50%': { transform: 'scale(0.88) rotate(-4deg)' },
+              '50%': { transform: 'scale(0.94)' },
               '100%': { transform: 'scale(1)' },
             }
           }
@@ -60,7 +60,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle glassmorphism utility */
     .glass {
       background: rgba(20, 20, 24, 0.72);
       backdrop-filter: blur(14px);
@@ -68,7 +67,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Custom gradient text */
     .text-gradient {
       background: linear-gradient(135deg, #FF7A59 0%, #FF3D77 50%, #C6FF3D 100%);
       -webkit-background-clip: text;
@@ -76,19 +74,9 @@
       background-clip: text;
     }
 
-    /* Phone receipt jagged edge effect */
-    .receipt-edge {
-      background-image: linear-gradient(135deg, #141418 50%, transparent 50%),
-                        linear-gradient(225deg, #141418 50%, transparent 50%);
-      background-position: bottom left;
-      background-size: 16px 16px;
-      background-repeat: repeat-x;
-    }
-
-    /* Floating bite particles */
     @keyframes riseFade {
       0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.15); }
     }
     .bite-particle {
       animation: riseFade 0.75s ease-out forwards;
@@ -108,7 +96,6 @@
   <!-- Navigation Bar -->
   <header class="sticky top-0 z-50 glass border-b border-white/5">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-coral-400 via-pink-500 to-orange-500 flex items-center justify-center shadow-lg shadow-coral-500/25">
           <span class="text-lg font-extrabold text-white leading-none">👻</span>
@@ -116,14 +103,13 @@
         <span class="font-display font-extrabold text-xl tracking-tight text-white">Crave<span class="text-coral-400">Ghost</span></span>
       </a>
 
-      <!-- Nav Links (Hidden on very small mobile) -->
       <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-400">
         <a href="#how-it-works" class="hover:text-white transition-colors">How it Works</a>
         <a href="#demo" class="hover:text-white transition-colors">Try a Bite</a>
         <a href="#poll" class="hover:text-white transition-colors">Craving Poll</a>
+        <a href="/demo/" class="text-crave-lime hover:text-white transition-colors font-semibold">Live App Demo ↗</a>
       </nav>
 
-      <!-- CTA Pill -->
       <a href="#waitlist" class="px-4 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-bold hover:bg-crave-lime transition-colors duration-200 shadow-sm">
         Join Beta
       </a>
@@ -137,7 +123,6 @@
         
         <!-- Left Copy + Waitlist Form -->
         <div class="lg:col-span-7 text-center lg:text-left">
-          <!-- Early Access Badge -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-white/10 text-xs font-semibold text-zinc-200 mb-6">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crave-lime opacity-75"></span>
@@ -148,7 +133,6 @@
             <span class="text-crave-lime font-bold" id="hero-waitlist-badge">2,418 joined</span>
           </div>
 
-          <!-- Core Hook / Headline -->
           <div class="font-display text-sm sm:text-base font-extrabold uppercase tracking-widest text-coral-400 mb-2">
             CraveGhost
           </div>
@@ -158,9 +142,8 @@
             Craving averted.
           </h1>
 
-          <!-- Subheadline -->
           <p class="text-base sm:text-lg text-zinc-400 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-            Scroll real-looking menus of your favorite binge-worthy foods, order virtually, and experience every bite with zero calories and zero regret.
+            Scroll real-looking menus of your favorite binge-worthy foods, order virtually, and take bite after bite until the craving is gone — zero calories, zero regret.
           </p>
 
           <!-- Waitlist Signup Form -->
@@ -171,7 +154,6 @@
               method="POST"
               class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl bg-zinc-900/90 border border-white/10 shadow-2xl shadow-black/50"
             >
-              <!-- Hidden fields sent to Formspree -->
               <input type="hidden" name="craving_vote" id="hero-craving-vote" value="No vote yet" />
               <input type="hidden" name="source" value="Hero Waitlist" />
               <input
@@ -191,13 +173,11 @@
               </button>
             </form>
 
-            <!-- Instant Confirmation Feedback (Hidden by default) -->
             <div id="waitlist-success" class="hidden mt-3 p-3.5 rounded-xl bg-crave-lime/10 border border-crave-lime/30 text-crave-lime text-sm font-medium flex items-center justify-center lg:justify-start gap-2">
               <span>🎉</span>
               <span>You’re on the list! Check your inbox soon for your virtual invite.</span>
             </div>
 
-            <!-- Error Feedback (Hidden by default) -->
             <div id="waitlist-error" class="hidden mt-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium flex items-center justify-center lg:justify-start gap-2">
               <span>⚠️</span>
               <span id="waitlist-error-text">Something went wrong. Please try again in a moment.</span>
@@ -211,95 +191,81 @@
           </div>
         </div>
 
-        <!-- Right Interactive Phone Mockup Preview -->
+        <!-- Right Interactive Phone Mockup Preview (Matches Demo App) -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-[300px] sm:max-w-[320px] animate-float">
-            <!-- Phone Outer Glow -->
             <div class="absolute -inset-3 rounded-[3rem] bg-gradient-to-b from-coral-500/30 via-pink-500/20 to-crave-lime/20 blur-2xl -z-10"></div>
 
-            <!-- Phone Frame -->
             <div class="rounded-[2.75rem] bg-[#18181C] p-2.5 border border-white/15 shadow-2xl">
               <div class="rounded-[2.2rem] bg-[#0E0E12] overflow-hidden border border-white/5 flex flex-col h-[560px]">
                 
-                <!-- Phone Notch / Status Bar -->
                 <div class="px-5 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold text-zinc-400">
                   <span>9:41</span>
                   <div class="w-20 h-5 rounded-full bg-black border border-white/10"></div>
                   <span>5G</span>
                 </div>
 
-                <!-- Mockup Screen Switcher Tabs -->
                 <div class="px-3 pb-2 flex gap-1">
                   <button type="button" data-screen="menu" class="phone-tab flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-coral-500 text-white transition-all">1. Menu</button>
                   <button type="button" data-screen="receipt" class="phone-tab flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800/80 text-zinc-400 hover:text-white transition-all">2. Receipt</button>
                   <button type="button" data-screen="bite" class="phone-tab flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800/80 text-zinc-400 hover:text-white transition-all">3. Eat</button>
                 </div>
 
-                <!-- SCREEN 1: MENU SCROLL -->
+                <!-- SCREEN 1: MENU SCROLL (Real Demo Items & Photos) -->
                 <div id="screen-menu" class="phone-screen flex-1 overflow-y-auto px-3.5 pb-4 space-y-2.5">
                   <div class="flex items-center justify-between pt-1 pb-1">
                     <div>
-                      <p class="text-[10px] text-zinc-500 uppercase tracking-wider font-bold">Late Night Cravings</p>
-                      <h3 class="text-sm font-bold text-white">Trending Virtual Menus</h3>
+                      <p class="text-[10px] text-zinc-500 uppercase tracking-wider font-bold">Live Virtual Menu</p>
+                      <h3 class="text-sm font-bold text-white">Pick Your Craving</h3>
                     </div>
                     <span class="text-xs px-2 py-0.5 rounded-full bg-crave-lime/15 text-crave-lime font-bold">0 cal</span>
                   </div>
 
-                  <!-- Menu Card 1 -->
-                  <div class="p-3 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-red-500/20 flex items-center justify-center text-2xl">🍔</div>
+                  <!-- Smash & Stack Double -->
+                  <div class="p-2.5 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
+                    <img src="demo/burger-0.jpeg" alt="Smash & Stack Double" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10" />
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs font-bold text-white truncate">Double Smash &amp; Fries</p>
-                      <p class="text-[10px] text-zinc-500">Five Guys style • Extra cheese</p>
+                      <p class="text-xs font-bold text-white truncate">Smash &amp; Stack Double</p>
+                      <p class="text-[10px] text-zinc-500">Double patties • Bacon • Brioche</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right shrink-0">
                       <p class="text-xs font-bold text-crave-lime">$0.00</p>
-                      <p class="text-[10px] text-zinc-500 line-through">1,140 cal</p>
+                      <p class="text-[10px] text-zinc-500 line-through">780 cal</p>
                     </div>
                   </div>
 
-                  <!-- Menu Card 2 -->
-                  <div class="p-3 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center text-2xl">🌮</div>
+                  <!-- Late-Night Cantina Trio (Birria Tacos) -->
+                  <div class="p-2.5 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=400&q=80" alt="Late-Night Cantina Trio" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10" />
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs font-bold text-white truncate">Crunchwrap Combo</p>
-                      <p class="text-[10px] text-zinc-500">Taco Bell style • + Nacho sauce</p>
+                      <p class="text-xs font-bold text-white truncate">Late-Night Cantina Trio</p>
+                      <p class="text-[10px] text-zinc-500">Birria tacos • Melted cheese</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right shrink-0">
                       <p class="text-xs font-bold text-crave-lime">$0.00</p>
-                      <p class="text-[10px] text-zinc-500 line-through">890 cal</p>
+                      <p class="text-[10px] text-zinc-500 line-through">820 cal</p>
                     </div>
                   </div>
 
-                  <!-- Menu Card 3 -->
-                  <div class="p-3 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-pink-500/20 flex items-center justify-center text-2xl">🍕</div>
+                  <!-- Cluck House Deluxe (Spicy Cluck) -->
+                  <div class="p-2.5 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80" alt="Cluck House Deluxe" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10" />
                     <div class="flex-1 min-w-0">
-                      <p class="text-xs font-bold text-white truncate">Stuffed Crust Pepperoni</p>
-                      <p class="text-[10px] text-zinc-500">Pizza Hut style • Hot honey</p>
+                      <p class="text-xs font-bold text-white truncate">Cluck House Deluxe</p>
+                      <p class="text-[10px] text-zinc-500">Spicy fillet • Pickles • Sauce</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right shrink-0">
                       <p class="text-xs font-bold text-crave-lime">$0.00</p>
-                      <p class="text-[10px] text-zinc-500 line-through">1,320 cal</p>
+                      <p class="text-[10px] text-zinc-500 line-through">690 cal</p>
                     </div>
                   </div>
 
-                  <!-- Menu Card 4 -->
-                  <div class="p-3 rounded-2xl bg-zinc-900 border border-white/5 flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center text-2xl">🧋</div>
-                    <div class="flex-1 min-w-0">
-                      <p class="text-xs font-bold text-white truncate">Caramel Crunch Frappe</p>
-                      <p class="text-[10px] text-zinc-500">Starbucks style • Extra whip</p>
-                    </div>
-                    <div class="text-right">
-                      <p class="text-xs font-bold text-crave-lime">$0.00</p>
-                      <p class="text-[10px] text-zinc-500 line-through">540 cal</p>
-                    </div>
-                  </div>
-
-                  <button type="button" onclick="switchPhoneScreen('receipt')" class="w-full py-2.5 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-crave-lime transition-colors mt-1">
+                  <button type="button" onclick="switchPhoneScreen('receipt')" class="w-full py-2.5 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-crave-lime transition-colors mt-2">
                     Place Virtual Order →
                   </button>
+                  <a href="/demo/" class="block text-center text-[11px] font-semibold text-coral-400 hover:text-white transition-colors pt-1">
+                    Open Full Interactive Demo ↗
+                  </a>
                 </div>
 
                 <!-- SCREEN 2: VIRTUAL RECEIPT -->
@@ -307,21 +273,21 @@
                   <div class="mt-2 rounded-2xl bg-zinc-900 border border-white/10 p-4 shadow-inner">
                     <div class="text-center border-b border-dashed border-zinc-700 pb-3 mb-3">
                       <p class="font-display font-extrabold text-base text-white">Crave<span class="text-coral-400">Ghost</span></p>
-                      <p class="text-[10px] text-zinc-500 uppercase tracking-widest">Virtual Order #0482</p>
-                      <p class="text-[10px] text-crave-lime font-semibold mt-0.5">STATUS: APPROVED FOR BINGING</p>
+                      <p class="text-[10px] text-zinc-500 uppercase tracking-widest">Virtual Order #CG-4821</p>
+                      <p class="text-[10px] text-crave-lime font-semibold mt-0.5">STATUS: CRAVING AVERTED</p>
                     </div>
                     <div class="space-y-2 text-xs">
                       <div class="flex justify-between">
-                        <span class="text-zinc-300">1x Double Smash Burger</span>
-                        <span class="text-zinc-400">$0.00</span>
+                        <span class="text-zinc-300">1x Smash &amp; Stack Double</span>
+                        <span class="text-zinc-400">$9.50</span>
                       </div>
                       <div class="flex justify-between">
-                        <span class="text-zinc-300">1x Large Cajun Fries</span>
-                        <span class="text-zinc-400">$0.00</span>
+                        <span class="text-zinc-300">+ Extra Crispy Bacon</span>
+                        <span class="text-zinc-400">$1.50</span>
                       </div>
                       <div class="flex justify-between">
-                        <span class="text-zinc-300">1x Extra Cheese Sauce</span>
-                        <span class="text-zinc-400">$0.00</span>
+                        <span class="text-zinc-300">+ Roasted Green Chili</span>
+                        <span class="text-zinc-400">$0.50</span>
                       </div>
                     </div>
                     <div class="border-t border-dashed border-zinc-700 mt-3 pt-3 space-y-1.5">
@@ -330,7 +296,7 @@
                         <span class="text-crave-lime">0 kcal</span>
                       </div>
                       <div class="flex justify-between text-sm font-extrabold">
-                        <span class="text-white">Total Charged</span>
+                        <span class="text-white">Actually Charged</span>
                         <span class="text-crave-lime">$0.00</span>
                       </div>
                     </div>
@@ -341,26 +307,28 @@
                   </button>
                 </div>
 
-                <!-- SCREEN 3: BITE BY BITE -->
+                <!-- SCREEN 3: BITE BY BITE (Real Burger Photo Swap) -->
                 <div id="screen-bite" class="phone-screen hidden flex-1 px-4 pb-4 flex flex-col items-center justify-between text-center">
                   <div class="w-full pt-2">
                     <div class="flex justify-between text-[11px] font-bold mb-1.5">
-                      <span class="text-zinc-400">Craving Meter</span>
-                      <span class="text-crave-lime" id="phone-bite-label">3 / 5 bites left</span>
+                      <span class="text-zinc-400">Smash &amp; Stack Double</span>
+                      <span class="text-crave-lime" id="phone-bite-label">0 / 4 bites</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
-                      <div id="phone-bite-bar" class="h-full bg-gradient-to-r from-coral-500 to-crave-lime w-2/5 transition-all duration-300"></div>
+                      <div id="phone-bite-bar" class="h-full bg-gradient-to-r from-coral-500 to-crave-lime w-0 transition-all duration-300"></div>
                     </div>
                   </div>
 
-                  <button type="button" onclick="takePhoneBite()" class="w-36 h-36 rounded-full bg-gradient-to-br from-coral-500/20 to-pink-500/20 border border-white/10 flex flex-col items-center justify-center active:scale-90 transition-transform">
-                    <span id="phone-bite-emoji" class="text-6xl select-none">🍔</span>
-                    <span class="text-[10px] font-bold text-zinc-300 mt-1">Tap to bite</span>
+                  <button type="button" onclick="takePhoneBite()" class="w-full h-56 rounded-2xl overflow-hidden border border-white/10 relative active:scale-95 transition-transform">
+                    <img id="phone-bite-img" src="demo/burger-0.jpeg" alt="Burger bite simulation" class="w-full h-full object-cover" />
+                    <span id="phone-bite-pill" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white whitespace-nowrap">
+                      Tap photo to take a bite
+                    </span>
                   </button>
 
                   <div class="w-full rounded-xl bg-zinc-900/90 border border-white/5 p-3">
                     <p class="text-[10px] text-zinc-500 uppercase font-bold">Real Satisfaction</p>
-                    <p id="phone-bite-status" class="text-xs font-extrabold text-white mt-0.5">Craving almost gone...</p>
+                    <p id="phone-bite-status" class="text-xs font-extrabold text-white mt-0.5">Ready for bite #1</p>
                   </div>
                 </div>
 
@@ -372,7 +340,7 @@
       </div>
     </section>
 
-    <!-- 2. HOW IT WORKS (3 Simple Steps) -->
+    <!-- 2. HOW IT WORKS -->
     <section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12">
@@ -386,50 +354,46 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Step 01 -->
           <div class="glass rounded-3xl p-6 sm:p-7 hover:border-coral-500/40 transition-colors">
             <div class="flex items-center justify-between mb-6">
               <span class="font-display text-3xl font-extrabold text-gradient">01</span>
-              <span class="text-3xl">📱</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-zinc-300">Menu</span>
             </div>
             <h3 class="font-display text-xl font-bold text-white mb-2">Browse Real-Looking Menus</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Scroll hyper-realistic menus inspired by Taco Bell, Pizza Hut, Five Guys, In-N-Out, Starbucks lookalikes &amp; late-night classics.
+              Customize Smash &amp; Stack Double, Late-Night Cantina Trio birria tacos, or Cluck House Deluxe with realistic toppings and add-ons.
             </p>
           </div>
 
-          <!-- Step 02 -->
           <div class="glass rounded-3xl p-6 sm:p-7 hover:border-pink-500/40 transition-colors">
             <div class="flex items-center justify-between mb-6">
               <span class="font-display text-3xl font-extrabold text-gradient">02</span>
-              <span class="text-3xl">🧾</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-zinc-300">Receipt</span>
             </div>
             <h3 class="font-display text-xl font-bold text-white mb-2">Place a Virtual Order</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Build your dream chaotic feast and get an instant fake receipt showing <strong class="text-crave-lime">0 calories</strong> and <strong class="text-crave-lime">$0.00 spent</strong>.
+              Build your dream late-night order and get a thermal-style receipt showing <strong class="text-crave-lime">0 real calories</strong> and <strong class="text-crave-lime">$0.00 charged</strong>.
             </p>
           </div>
 
-          <!-- Step 03 -->
           <div class="glass rounded-3xl p-6 sm:p-7 hover:border-lime-400/40 transition-colors">
             <div class="flex items-center justify-between mb-6">
               <span class="font-display text-3xl font-extrabold text-gradient">03</span>
-              <span class="text-3xl">😋</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-zinc-300">Simulate</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mb-2">Bite-by-Bite Simulation</h3>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Bite-by-Bite Photo Swap</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Tap to take virtual bites one at a time until your plate is empty, your brain gets the closure, and the craving is gone.
+              Tap through real progressive bite shots until the plate is empty, your brain gets the closure, and the craving is crushed.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE MINI-DEMO / TEASER -->
+    <!-- 3. INTERACTIVE MINI-DEMO (Real Photos Matching the App Demo) -->
     <section id="demo" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto">
         <div class="glass rounded-[2rem] p-6 sm:p-10 border border-white/10 text-center relative overflow-hidden">
-          <!-- Subtle top highlight -->
           <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-coral-500 via-pink-500 to-crave-lime"></div>
 
           <span class="text-xs font-bold uppercase tracking-widest text-crave-lime">Try It Right Now</span>
@@ -437,40 +401,49 @@
             Take a virtual bite.
           </h2>
           <p class="text-sm text-zinc-400 mt-2 mb-6">
-            Pick your craving and tap until it’s gone. Watch the real-world savings stack up.
+            Same three menu drops from the live app. Tap until the plate is empty.
           </p>
 
-          <!-- Food Selector -->
-          <div class="inline-flex p-1 rounded-full bg-zinc-900 border border-white/10 mb-8">
+          <!-- Food Selector (Exact 3 App Demo Options) -->
+          <div class="inline-flex flex-wrap justify-center gap-1 p-1 rounded-full bg-zinc-900 border border-white/10 mb-7">
             <button type="button" onclick="setDemoFood('burger')" id="demo-btn-burger" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-coral-500 text-white transition-all">
-              🍔 Burger
+              Smash Burger
             </button>
-            <button type="button" onclick="setDemoFood('pizza')" id="demo-btn-pizza" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all">
-              🍕 Pizza
+            <button type="button" onclick="setDemoFood('tacos')" id="demo-btn-tacos" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all">
+              Birria Tacos
             </button>
-            <button type="button" onclick="setDemoFood('taco')" id="demo-btn-taco" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all">
-              🌮 Taco
+            <button type="button" onclick="setDemoFood('chicken')" id="demo-btn-chicken" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all">
+              Spicy Cluck
             </button>
           </div>
 
-          <!-- Interactive Bite Area -->
+          <!-- Interactive Photo Bite Area -->
           <div class="relative flex flex-col items-center justify-center my-2">
-            <div id="particle-container" class="absolute inset-0 pointer-events-none"></div>
+            <div id="particle-container" class="absolute inset-0 pointer-events-none z-20"></div>
 
             <button
               type="button"
               id="bite-button"
               onclick="takeDemoBite()"
-              class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-coral-500/20 via-pink-500/15 to-lime-400/10 border-2 border-white/15 hover:border-coral-400/60 flex flex-col items-center justify-center shadow-2xl shadow-coral-500/10 transition-all duration-150 active:scale-90 focus:outline-none select-none cursor-pointer"
+              class="w-full max-w-md h-64 sm:h-72 rounded-2xl overflow-hidden border-2 border-white/15 hover:border-coral-400/60 shadow-2xl shadow-coral-500/10 transition-all duration-150 active:scale-[0.98] focus:outline-none select-none cursor-pointer relative bg-zinc-950"
             >
-              <span id="demo-food-emoji" class="text-7xl sm:text-8xl leading-none transition-transform duration-150">🍔</span>
-              <span id="demo-tap-hint" class="text-xs font-bold text-zinc-300 mt-2">Tap to bite</span>
+              <img
+                id="demo-food-img"
+                src="demo/burger-0.jpeg"
+                alt="Smash & Stack Double"
+                class="w-full h-full object-cover transition-transform duration-150"
+              />
+              <span id="demo-stage-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white uppercase tracking-wider">
+                Full • 0/4 Bites
+              </span>
+              <span id="demo-tap-hint" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-xs font-bold text-white">
+                Tap to take bite #1
+              </span>
             </button>
 
-            <!-- Progress bar -->
-            <div class="w-full max-w-xs mt-7">
+            <div class="w-full max-w-md mt-6">
               <div class="flex justify-between text-xs font-semibold text-zinc-400 mb-1.5">
-                <span id="demo-bites-text">0 / 6 bites taken</span>
+                <span id="demo-bites-text">0 / 4 bites taken</span>
                 <span id="demo-percent-text">0%</span>
               </div>
               <div class="w-full h-3 rounded-full bg-zinc-800 overflow-hidden p-0.5">
@@ -480,7 +453,7 @@
           </div>
 
           <!-- Live Stats Ticker -->
-          <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mt-8">
+          <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mt-7">
             <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-4">
               <p class="text-[11px] uppercase tracking-wider font-bold text-zinc-500">Calories Avoided</p>
               <p class="font-display text-2xl sm:text-3xl font-extrabold text-crave-lime mt-1">
@@ -495,13 +468,17 @@
             </div>
           </div>
 
-          <!-- Reset button (appears after completing) -->
           <div id="demo-complete-banner" class="hidden mt-6 p-4 rounded-2xl bg-crave-lime/10 border border-crave-lime/30">
-            <p class="font-display text-lg font-extrabold text-crave-lime">✨ Craving Averted!</p>
+            <p class="font-display text-lg font-extrabold text-crave-lime">Craving Averted.</p>
             <p class="text-xs text-zinc-300 mt-1">Zero guilt. Your wallet and stomach thank you.</p>
-            <button type="button" onclick="resetDemo()" class="mt-3 px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-crave-lime transition-colors">
-              Order Another Virtual Item
-            </button>
+            <div class="flex flex-wrap justify-center gap-2 mt-3">
+              <button type="button" onclick="resetDemo()" class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-crave-lime transition-colors">
+                Reset Item
+              </button>
+              <a href="/demo/" class="px-4 py-1.5 rounded-full bg-coral-500 text-white text-xs font-bold hover:bg-coral-400 transition-colors">
+                Open Full App Demo ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -511,7 +488,6 @@
     <section id="poll" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/5">
       <div class="max-w-4xl mx-auto space-y-8">
         
-        <!-- Waitlist Social Proof Bar -->
         <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <p class="text-xs uppercase tracking-widest font-bold text-coral-400">Live Beta Momentum</p>
@@ -525,56 +501,51 @@
           </a>
         </div>
 
-        <!-- Quick Interactive Poll -->
         <div class="glass rounded-3xl p-6 sm:p-8">
           <div class="text-center mb-6">
             <span class="text-xs font-bold uppercase tracking-widest text-pink-400">Community Poll</span>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Which virtual menu should drop first?
+              Which bite sequence should drop next?
             </h3>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Tap to vote and help us prioritize the first CraveGhost menus.</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Tap to vote and help us prioritize the next photo-swap menus.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="poll-options">
-            <!-- Option 1 -->
-            <button type="button" onclick="votePoll('fastfood')" data-poll="fastfood" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-coral-500/60 transition-all">
+            <button type="button" onclick="votePoll('tacos')" data-poll="tacos" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-coral-500/60 transition-all">
               <div class="poll-bar absolute inset-y-0 left-0 bg-coral-500/20 w-0 transition-all duration-500"></div>
               <div class="relative flex items-center justify-between">
-                <span class="font-bold text-sm sm:text-base text-white">🌮 Late-night Taco Run</span>
+                <span class="font-bold text-sm sm:text-base text-white">Late-Night Birria Tacos</span>
                 <span class="poll-pct text-xs font-bold text-zinc-400 hidden">38%</span>
               </div>
             </button>
 
-            <!-- Option 2 -->
-            <button type="button" onclick="votePoll('sweets')" data-poll="sweets" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-pink-500/60 transition-all">
+            <button type="button" onclick="votePoll('chicken')" data-poll="chicken" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-pink-500/60 transition-all">
               <div class="poll-bar absolute inset-y-0 left-0 bg-pink-500/20 w-0 transition-all duration-500"></div>
               <div class="relative flex items-center justify-between">
-                <span class="font-bold text-sm sm:text-base text-white">🍔 Double Cheeseburger &amp; Fries</span>
-                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">22%</span>
+                <span class="font-bold text-sm sm:text-base text-white">Spicy Cluck Deluxe</span>
+                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">26%</span>
               </div>
             </button>
 
-            <!-- Option 3 -->
             <button type="button" onclick="votePoll('pizza')" data-poll="pizza" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-orange-500/60 transition-all">
               <div class="poll-bar absolute inset-y-0 left-0 bg-orange-500/20 w-0 transition-all duration-500"></div>
               <div class="relative flex items-center justify-between">
-                <span class="font-bold text-sm sm:text-base text-white">🍕 Pepperoni Pizza</span>
-                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">29%</span>
+                <span class="font-bold text-sm sm:text-base text-white">Stuffed Crust Pepperoni</span>
+                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">23%</span>
               </div>
             </button>
 
-            <!-- Option 4 -->
             <button type="button" onclick="votePoll('coffee')" data-poll="coffee" class="poll-btn relative overflow-hidden text-left p-4 rounded-2xl bg-zinc-900 border border-white/10 hover:border-lime-400/60 transition-all">
               <div class="poll-bar absolute inset-y-0 left-0 bg-crave-lime/20 w-0 transition-all duration-500"></div>
               <div class="relative flex items-center justify-between">
-                <span class="font-bold text-sm sm:text-base text-white">🧋 Iced Coffee &amp; Pastries</span>
-                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">11%</span>
+                <span class="font-bold text-sm sm:text-base text-white">Caramel Crunch &amp; Pastries</span>
+                <span class="poll-pct text-xs font-bold text-zinc-400 hidden">13%</span>
               </div>
             </button>
           </div>
 
           <p id="poll-thanks" class="hidden text-center text-xs font-semibold text-crave-lime mt-4">
-            Thanks for voting! We’re loading up the top-requested menus first.
+            Thanks for voting! We’re shooting the top-requested bite sequences first.
           </p>
         </div>
 
@@ -595,7 +566,6 @@
               Join the <strong class="text-white">CraveGhost</strong> beta waitlist now and be first to unlock virtual menus, $0 receipts, and bite-by-bite relief.
             </p>
 
-            <!-- Bottom Waitlist Form -->
             <div class="max-w-md mx-auto">
               <form
                 id="bottom-waitlist-form"
@@ -638,7 +608,6 @@
     </section>
   </main>
 
-  <!-- 6. FOOTER -->
   <footer class="border-t border-white/5 py-10 px-4 sm:px-6 text-center">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
@@ -651,11 +620,8 @@
     </div>
   </footer>
 
-  <!-- Interactive JavaScript -->
   <script>
-    // -----------------------------------------
     // 1. Waitlist Signup Handler (Formspree)
-    // -----------------------------------------
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaypyoq';
     let waitlistCount = 2418;
     const heroWaitlistBadge = document.getElementById('hero-waitlist-badge');
@@ -676,7 +642,6 @@
         const email = emailInput.value.trim();
         if (!email) return;
 
-        // Loading state
         const originalBtnText = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Joining...';
@@ -687,19 +652,14 @@
           const response = await fetch(FORMSPREE_ENDPOINT, {
             method: 'POST',
             body: formData,
-            headers: {
-              'Accept': 'application/json'
-            }
+            headers: { 'Accept': 'application/json' }
           });
 
           if (response.ok) {
-            // Increment visible waitlist counters
             waitlistCount += 1;
             const formatted = waitlistCount.toLocaleString();
             heroWaitlistBadge.textContent = `${formatted} joined`;
             socialWaitlistCount.textContent = formatted;
-
-            // Show confirmation state
             form.classList.add('hidden');
             successBox.classList.remove('hidden');
           } else {
@@ -738,9 +698,7 @@
       errorTextId: 'bottom-waitlist-error-text'
     });
 
-    // -----------------------------------------
     // 2. Interactive Phone Mockup Switcher
-    // -----------------------------------------
     const phoneTabs = document.querySelectorAll('.phone-tab');
     const phoneScreens = document.querySelectorAll('.phone-screen');
 
@@ -763,43 +721,84 @@
       tab.addEventListener('click', () => switchPhoneScreen(tab.dataset.screen));
     });
 
-    // Mini bite interaction inside phone preview
-    let phoneBitesLeft = 3;
+    // Phone mockup real burger photo swap
+    const phoneBurgerFrames = [
+      'demo/burger-0.jpeg',
+      'demo/burger-1.jpeg',
+      'demo/burger-2.jpeg',
+      'demo/burger-3.jpeg',
+      'demo/burger-4.jpeg'
+    ];
+    let phoneBiteIdx = 0;
+
     function takePhoneBite() {
       const label = document.getElementById('phone-bite-label');
       const bar = document.getElementById('phone-bite-bar');
       const status = document.getElementById('phone-bite-status');
-      const emoji = document.getElementById('phone-bite-emoji');
+      const img = document.getElementById('phone-bite-img');
+      const pill = document.getElementById('phone-bite-pill');
 
-      if (phoneBitesLeft > 1) {
-        phoneBitesLeft -= 1;
-        const pct = ((5 - phoneBitesLeft) / 5) * 100;
-        label.textContent = `${phoneBitesLeft} / 5 bites left`;
+      if (phoneBiteIdx < phoneBurgerFrames.length - 1) {
+        phoneBiteIdx += 1;
+        const pct = Math.round((phoneBiteIdx / (phoneBurgerFrames.length - 1)) * 100);
+        img.src = phoneBurgerFrames[phoneBiteIdx];
+        label.textContent = `${phoneBiteIdx} / 4 bites`;
         bar.style.width = `${pct}%`;
-        status.textContent = 'Crunch... craving dropping!';
-      } else if (phoneBitesLeft === 1) {
-        phoneBitesLeft = 0;
-        label.textContent = '0 / 5 bites left';
-        bar.style.width = '100%';
-        emoji.textContent = '✨';
-        status.textContent = 'Craving averted! 0 cal.';
+        if (phoneBiteIdx < 4) {
+          status.textContent = 'Crunch... craving dropping!';
+          pill.textContent = `Tap for bite #${phoneBiteIdx + 1}`;
+        } else {
+          status.textContent = 'Craving averted! 0 cal.';
+          pill.textContent = 'All gone — tap to reset';
+        }
       } else {
-        // Reset phone mini-bite
-        phoneBitesLeft = 3;
-        label.textContent = '3 / 5 bites left';
-        bar.style.width = '40%';
-        emoji.textContent = '🍔';
-        status.textContent = 'Craving almost gone...';
+        phoneBiteIdx = 0;
+        img.src = phoneBurgerFrames[0];
+        label.textContent = '0 / 4 bites';
+        bar.style.width = '0%';
+        status.textContent = 'Ready for bite #1';
+        pill.textContent = 'Tap photo to take a bite';
       }
     }
 
-    // -----------------------------------------
-    // 3. Interactive Bite-by-Bite Mini-Demo
-    // -----------------------------------------
+    // 3. Interactive Mini-Demo (Exact 3 App Demo Items)
     const foodData = {
-      burger: { emoji: '🍔', calPerBite: 190, costPerBite: 2.50, totalBites: 6 },
-      pizza:  { emoji: '🍕', calPerBite: 220, costPerBite: 2.75, totalBites: 6 },
-      taco:   { emoji: '🌮', calPerBite: 145, costPerBite: 1.95, totalBites: 6 },
+      burger: {
+        name: 'Smash & Stack Double',
+        baseCals: 780,
+        basePrice: 9.50,
+        frames: [
+          'demo/burger-0.jpeg',
+          'demo/burger-1.jpeg',
+          'demo/burger-2.jpeg',
+          'demo/burger-3.jpeg',
+          'demo/burger-4.jpeg'
+        ]
+      },
+      tacos: {
+        name: 'Late-Night Cantina Trio',
+        baseCals: 820,
+        basePrice: 11.00,
+        frames: [
+          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      chicken: {
+        name: 'Cluck House Deluxe',
+        baseCals: 690,
+        basePrice: 8.75,
+        frames: [
+          'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80'
+        ]
+      }
     };
 
     let currentFood = 'burger';
@@ -809,8 +808,7 @@
 
     function setDemoFood(foodKey) {
       currentFood = foodKey;
-      // Update selector buttons
-      ['burger', 'pizza', 'taco'].forEach(key => {
+      ['burger', 'tacos', 'chicken'].forEach(key => {
         const btn = document.getElementById(`demo-btn-${key}`);
         if (key === foodKey) {
           btn.classList.add('bg-coral-500', 'text-white');
@@ -828,7 +826,6 @@
       const particle = document.createElement('div');
       particle.className = 'bite-particle absolute left-1/2 top-1/3 text-sm font-extrabold text-crave-lime whitespace-nowrap';
       particle.textContent = text;
-      // Slight horizontal randomness
       const offset = (Math.random() - 0.5) * 60;
       particle.style.marginLeft = `${offset}px`;
       container.appendChild(particle);
@@ -837,69 +834,69 @@
 
     function takeDemoBite() {
       const item = foodData[currentFood];
-      if (bitesTaken >= item.totalBites) return;
+      const maxBites = item.frames.length - 1;
+      if (bitesTaken >= maxBites) return;
 
       bitesTaken += 1;
-      totalCaloriesAvoided += item.calPerBite;
-      totalMoneySaved += item.costPerBite;
+      const calPerBite = Math.round(item.baseCals / maxBites);
+      const costPerBite = item.basePrice / maxBites;
+      totalCaloriesAvoided += calPerBite;
+      totalMoneySaved += costPerBite;
 
-      // Animate button emoji
-      const emojiEl = document.getElementById('demo-food-emoji');
-      emojiEl.classList.remove('animate-pop');
-      void emojiEl.offsetWidth; // trigger reflow
-      emojiEl.classList.add('animate-pop');
+      const imgEl = document.getElementById('demo-food-img');
+      imgEl.classList.remove('animate-pop');
+      void imgEl.offsetWidth;
+      imgEl.classList.add('animate-pop');
+      imgEl.src = item.frames[bitesTaken];
 
-      // Shrink emoji slightly with each bite
-      const remainingScale = Math.max(0.45, 1 - (bitesTaken / item.totalBites) * 0.55);
-      emojiEl.style.transform = `scale(${remainingScale})`;
-
-      // Update UI counters
       document.getElementById('calories-avoided').textContent = totalCaloriesAvoided.toLocaleString();
       document.getElementById('money-saved').textContent = totalMoneySaved.toFixed(2);
 
-      const pct = Math.round((bitesTaken / item.totalBites) * 100);
+      const pct = Math.round((bitesTaken / maxBites) * 100);
       document.getElementById('demo-progress-bar').style.width = `${pct}%`;
-      document.getElementById('demo-bites-text').textContent = `${bitesTaken} / ${item.totalBites} bites taken`;
+      document.getElementById('demo-bites-text').textContent = `${bitesTaken} / ${maxBites} bites taken`;
       document.getElementById('demo-percent-text').textContent = `${pct}%`;
+      document.getElementById('demo-stage-badge').textContent =
+        bitesTaken < maxBites ? `Bite ${bitesTaken}/${maxBites}` : `All Gone • ${maxBites}/${maxBites}`;
 
-      spawnParticle(`+${item.calPerBite} cal saved!`);
+      spawnParticle(`+${calPerBite} cal saved`);
 
-      if (bitesTaken >= item.totalBites) {
-        emojiEl.textContent = '✨';
-        emojiEl.style.transform = 'scale(1)';
-        document.getElementById('demo-tap-hint').textContent = 'All gone!';
+      if (bitesTaken >= maxBites) {
+        document.getElementById('demo-tap-hint').textContent = 'Plate cleared!';
         document.getElementById('demo-complete-banner').classList.remove('hidden');
+      } else {
+        document.getElementById('demo-tap-hint').textContent = `Tap to take bite #${bitesTaken + 1}`;
       }
     }
 
     function resetDemo() {
       const item = foodData[currentFood];
+      const maxBites = item.frames.length - 1;
       bitesTaken = 0;
-      const emojiEl = document.getElementById('demo-food-emoji');
-      emojiEl.textContent = item.emoji;
-      emojiEl.style.transform = 'scale(1)';
-      document.getElementById('demo-tap-hint').textContent = 'Tap to bite';
+      const imgEl = document.getElementById('demo-food-img');
+      imgEl.src = item.frames[0];
+      imgEl.alt = item.name;
+      document.getElementById('demo-stage-badge').textContent = `Full • 0/${maxBites} Bites`;
+      document.getElementById('demo-tap-hint').textContent = 'Tap to take bite #1';
       document.getElementById('demo-progress-bar').style.width = '0%';
-      document.getElementById('demo-bites-text').textContent = `0 / ${item.totalBites} bites taken`;
+      document.getElementById('demo-bites-text').textContent = `0 / ${maxBites} bites taken`;
       document.getElementById('demo-percent-text').textContent = '0%';
       document.getElementById('demo-complete-banner').classList.add('hidden');
     }
 
-    // -----------------------------------------
     // 4. Interactive Craving Poll
-    // -----------------------------------------
     let hasVoted = false;
     const pollLabels = {
-      fastfood: 'Late-night Taco Run',
-      sweets: 'Double Cheeseburger & Fries',
-      pizza: 'Pepperoni Pizza',
-      coffee: 'Iced Coffee & Pastries'
+      tacos: 'Late-Night Birria Tacos',
+      chicken: 'Spicy Cluck Deluxe',
+      pizza: 'Stuffed Crust Pepperoni',
+      coffee: 'Caramel Crunch & Pastries'
     };
     const pollStats = {
-      fastfood: 38,
-      sweets: 22,
-      pizza: 29,
-      coffee: 11
+      tacos: 38,
+      chicken: 26,
+      pizza: 23,
+      coffee: 13
     };
 
     function votePoll(choice) {
@@ -908,7 +905,6 @@
         hasVoted = true;
       }
 
-      // Store vote inside both Formspree waitlist forms
       const label = pollLabels[choice] || choice;
       const heroVoteInput = document.getElementById('hero-craving-vote');
       const bottomVoteInput = document.getElementById('bottom-craving-vote');
