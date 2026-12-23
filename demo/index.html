@@ -3,1354 +3,939 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CraveGhost — Virtual Eating App Prototype</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter & JetBrains Mono (for thermal receipt) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            ghost: {
-              bg: '#09090B',
-              surface: '#121216',
-              card: '#18181E',
-              border: 'rgba(255,255,255,0.08)',
-              mint: '#00F5A0',
-              mintDark: '#00C982',
-              coral: '#FF5E62',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>CraveGhost — Zero-Calorie Craving Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    * { -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #090A10;
+      --surface: #12141E;
+      --surface-elevated: #1A1D2B;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F8F9FA;
+      --muted: #8E94A5;
+      --accent: #FF4757;
+      --accent-glow: rgba(255, 71, 87, 0.35);
+      --green: #2ED573;
+      --gold: #FFA502;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
-      background-color: #050507;
-      color: #F4F4F5;
       margin: 0;
+      background: #040508;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
       min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
       overflow-x: hidden;
     }
 
-    /* Hide scrollbars inside phone viewport while keeping scroll */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Glassmorphism utility */
-    .glass {
-      background: rgba(24, 24, 30, 0.78);
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 10, 16, 0.88);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    /* Desktop iPhone frame styling */
-    @media (min-width: 640px) {
-      .iphone-shell {
-        width: 393px;
-        height: 820px;
-        border-radius: 52px;
-        padding: 12px;
-        background: linear-gradient(145deg, #2C2C34 0%, #141418 45%, #23232A 100%);
-        box-shadow:
-          0 0 0 1px rgba(255,255,255,0.14),
-          0 35px 90px -20px rgba(0,0,0,0.9),
-          0 0 80px -25px rgba(0,245,160,0.18);
-      }
-      .iphone-screen {
-        border-radius: 42px;
-        overflow: hidden;
-        height: 100%;
-      }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    @media (max-width: 639px) {
-      .iphone-shell {
-        width: 100%;
-        height: 100dvh;
-        padding: 0;
-        border-radius: 0;
-      }
-      .iphone-screen {
-        height: 100%;
-        border-radius: 0;
-      }
-      .desktop-only { display: none !important; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FF4757, #FF6B81);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* Thermal receipt jagged bottom edge */
-    .receipt-paper {
-      background-color: #F7F7F2;
-      color: #141416;
-      position: relative;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .receipt-jagged {
-      height: 14px;
+
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .live-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(255, 71, 87, 0.12);
+      border: 1px solid rgba(255, 71, 87, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 16px 6px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 12px 16px 96px;
+      flex: 1;
+      animation: fadeIn 0.22s ease;
+    }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #090A10;
+      border-color: var(--text);
+    }
+
+    /* Menu Card */
+    .menu-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .menu-hero img {
       width: 100%;
-      background-image:
-        linear-gradient(135deg, #F7F7F2 50%, transparent 50%),
-        linear-gradient(225deg, #F7F7F2 50%, transparent 50%);
-      background-size: 16px 16px;
-      background-repeat: repeat-x;
-      background-position: top left;
+      height: 205px;
+      object-fit: cover;
+      display: block;
     }
 
-    /* Bite floating particles */
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      50% { opacity: 1; transform: translate(-50%, -45px) scale(1.15); }
-      100% { opacity: 0; transform: translate(-50%, -95px) scale(0.95); }
+    .menu-hero-body {
+      padding: 14px;
     }
-    .nom-float {
+
+    .menu-hero-body h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-hero-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 16px 2px 10px;
+    }
+
+    /* Toppings */
+    .topping-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topping-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .topping-item.selected {
+      border-color: rgba(255, 71, 87, 0.65);
+      background: rgba(255, 71, 87, 0.08);
+    }
+
+    .topping-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .topping-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .topping-item.selected .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF4757, #FF6B6B);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.1s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin: 14px 2px 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Eat Simulator */
+    .stage-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0d0f17;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .food-svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    .float-layer {
       position: absolute;
-      animation: floatUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      inset: 0;
       pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-tag {
+      position: absolute;
+      background: rgba(18, 20, 30, 0.92);
+      border: 1px solid rgba(255, 71, 87, 0.5);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      animation: floatUp 1.1s ease-out forwards;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.9); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.05); }
+    }
+
+    .meter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .meter-ring {
+      width: 130px;
+      height: 130px;
+      margin: 8px auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--accent) 0%, var(--surface-elevated) 0%);
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .meter-inner {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meter-pct {
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .meter-sub {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .eat-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Thermal Receipt */
+    .receipt-paper {
+      background: #F4F4F0;
+      color: #16181D;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 20px 18px;
+      border-radius: 6px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .receipt-stamp {
+      border: 2.5px solid #16181D;
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin: 6px 0;
+    }
+
+    .receipt-divider {
+      border-top: 1.5px dashed #999;
+      margin: 12px 0;
+    }
+
+    .paid-badge {
+      display: inline-block;
+      border: 2px solid #222;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      transform: rotate(-4deg);
+      margin-top: 10px;
+    }
+
+    .brag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brag-card h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .avatar-teaser {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(12, 14, 22, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 0 12px;
       z-index: 30;
     }
 
-    /* Chomping shake animation */
-    @keyframes chomp {
-      0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(0.84) rotate(-6deg); }
-      55% { transform: scale(1.06) rotate(3deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-    .animate-chomp {
-      animation: chomp 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    /* Subtle slide up for drawer/screens */
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .animate-slide-up {
-      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.ico { font-size: 18px; }
 
-    /* Subtle stamp rotation */
-    .stamp-tilt {
-      transform: rotate(-2.5deg);
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2433;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
     }
+    .toast.show { opacity: 1; }
   </style>
 </head>
-<body class="flex items-center justify-center sm:p-6">
-
-  <!-- Ambient desktop backdrop glow -->
-  <div class="desktop-only fixed inset-0 pointer-events-none overflow-hidden -z-10">
-    <div class="absolute top-10 left-1/4 w-96 h-96 bg-[#00F5A0]/10 rounded-full blur-[120px]"></div>
-    <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-[#FF5E62]/10 rounded-full blur-[120px]"></div>
-  </div>
-
-  <!-- iPhone Shell (Centered on Desktop, Fullscreen on Mobile) -->
-  <div class="iphone-shell relative">
-    <!-- Hardware side buttons (desktop visual polish) -->
-    <div class="desktop-only absolute -left-[3px] top-28 w-[3px] h-8 bg-zinc-700 rounded-l"></div>
-    <div class="desktop-only absolute -left-[3px] top-44 w-[3px] h-14 bg-zinc-700 rounded-l"></div>
-    <div class="desktop-only absolute -left-[3px] top-60 w-[3px] h-14 bg-zinc-700 rounded-l"></div>
-    <div class="desktop-only absolute -right-[3px] top-44 w-[3px] h-20 bg-zinc-700 rounded-r"></div>
-
-    <!-- Main App Screen Container -->
-    <div class="iphone-screen relative bg-ghost-bg flex flex-col w-full">
-
-      <!-- Dynamic Island / Top Status Bar (Desktop polish) -->
-      <div class="desktop-only shrink-0 px-7 pt-3 pb-1 flex items-center justify-between text-[11px] font-semibold text-zinc-300 bg-ghost-bg z-40">
-        <span id="status-clock">9:41</span>
-        <div class="w-[106px] h-[28px] bg-black rounded-full border border-white/5 flex items-center justify-end pr-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-700/80"></span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span>5G</span>
-          <div class="w-5 h-2.5 rounded-[3px] border border-zinc-400 p-[1px] flex items-center">
-            <div class="w-full h-full bg-ghost-mint rounded-[1px]"></div>
-          </div>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">👻</div>
+        <div class="brand-text">
+          <h1>CraveGhost</h1>
+          <p>Zero-calorie craving simulator</p>
         </div>
       </div>
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+    </header>
 
-      <!-- Persistent App Header -->
-      <header class="shrink-0 px-4 pt-3 pb-2.5 flex items-center justify-between gap-2 bg-ghost-bg/95 backdrop-blur-md border-b border-white/5 z-30">
-        <button type="button" onclick="navigateTo('menu')" class="flex items-center gap-2 focus:outline-none">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00F5A0] to-[#00C982] flex items-center justify-center shadow-lg shadow-[#00F5A0]/20">
-            <span class="text-base leading-none">👻</span>
-          </div>
-          <span class="font-display font-extrabold text-[17px] tracking-tight text-white">
-            Crave<span class="text-ghost-mint">Ghost</span>
-          </span>
-        </button>
-
-        <!-- Persistent Stats Pill (localStorage backed) -->
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900/90 border border-[#00F5A0]/25 text-[10px] font-bold">
-          <span class="text-ghost-mint" id="stat-pill-cal">0 cal</span>
-          <span class="text-zinc-600">•</span>
-          <span class="text-white" id="stat-pill-money">$0.00 saved</span>
-        </div>
-      </header>
-
-      <!-- Scrollable Viewport for Screens -->
-      <main id="app-viewport" class="relative flex-1 overflow-y-auto no-scrollbar bg-ghost-bg">
-
-        <!-- ===================================================== -->
-        <!-- SCREEN 1: HOME / CRAVE MENU                           -->
-        <!-- ===================================================== -->
-        <section id="screen-menu" class="screen p-4 pb-28 animate-fade-in">
-          <!-- Greeting / Hook -->
-          <div class="mb-4">
-            <div class="flex items-center justify-between">
-              <p class="text-[11px] font-bold uppercase tracking-widest text-ghost-mint">Zero-Calorie Kitchen</p>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300" id="streak-badge">Streak: 0</span>
-            </div>
-            <h1 class="font-display text-2xl font-extrabold text-white tracking-tight mt-0.5">
-              What are you craving?
-            </h1>
-            <p class="text-xs text-zinc-400 mt-0.5">Order anything. Eat every bite. Zero regret.</p>
-          </div>
-
-          <!-- Category Pills -->
-          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-4 px-4">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Menu Grid -->
-          <div id="menu-list" class="space-y-3 mt-1">
-            <!-- Populated by JS -->
-          </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- SCREEN 2: FAKE THERMAL RECEIPT                        -->
-        <!-- ===================================================== -->
-        <section id="screen-receipt" class="screen hidden p-4 pb-10 animate-fade-in">
-          <div class="flex items-center justify-between mb-3">
-            <button type="button" onclick="navigateTo('menu')" class="flex items-center gap-1 text-xs font-bold text-zinc-400 hover:text-white py-1.5 px-2.5 rounded-full bg-zinc-900 border border-white/10">
-              ← Menu
-            </button>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-ghost-mint">Order Confirmed</span>
-            <div class="w-14"></div>
-          </div>
-
-          <!-- Authentic Thermal Paper Receipt -->
-          <div class="rounded-t-2xl overflow-hidden shadow-2xl">
-            <div class="receipt-paper px-5 pt-6 pb-5 font-mono">
-              <!-- Receipt Header -->
-              <div class="text-center border-b-2 border-dashed border-zinc-400 pb-4 mb-4">
-                <div class="text-2xl mb-1">👻</div>
-                <h2 class="font-bold text-base tracking-tight text-zinc-950">CRAVEGHOST VIRTUAL KITCHEN</h2>
-                <p class="text-[10px] text-zinc-600 mt-0.5">ZERO CALORIE BLVD • CLOUD 9</p>
-                <div class="flex items-center justify-between text-[10px] text-zinc-700 mt-3 pt-2 border-t border-dotted border-zinc-400">
-                  <span id="receipt-order-num">ORDER #CG-0000</span>
-                  <span id="receipt-timestamp">12/22 8:49 PM</span>
-                </div>
-              </div>
-
-              <!-- Itemized Order -->
-              <div id="receipt-items" class="space-y-3 text-xs border-b-2 border-dashed border-zinc-400 pb-4 mb-4">
-                <!-- Populated by JS -->
-              </div>
-
-              <!-- Totals -->
-              <div class="space-y-1.5 text-xs mb-4">
-                <div class="flex justify-between text-zinc-600">
-                  <span>SUBTOTAL (VIRTUAL)</span>
-                  <span id="receipt-subtotal">$0.00</span>
-                </div>
-                <div class="flex justify-between text-zinc-600">
-                  <span>GUILT TAX (0%)</span>
-                  <span>$0.00</span>
-                </div>
-                <div class="flex justify-between text-zinc-600">
-                  <span>EST. CALORIES SAVED</span>
-                  <span id="receipt-cal-saved" class="font-bold text-emerald-700">0 cal</span>
-                </div>
-                <div class="flex justify-between text-sm font-bold text-zinc-950 pt-2 border-t border-zinc-300">
-                  <span>TOTAL PAID</span>
-                  <span id="receipt-total">$0.00</span>
-                </div>
-              </div>
-
-              <!-- Zero Regret Stamp -->
-              <div class="stamp-tilt border-2 border-emerald-700 bg-emerald-50/90 rounded-lg py-2 px-3 text-center my-3">
-                <p class="text-[11px] font-bold tracking-wider text-emerald-800">
-                  CALORIES EATEN: 0 • REGRET: $0.00
-                </p>
-              </div>
-
-              <!-- Barcode SVG -->
-              <div class="flex flex-col items-center mt-4 pt-2">
-                <svg class="w-48 h-9" viewBox="0 0 200 36" fill="#18181B" aria-hidden="true">
-                  <rect x="0" y="0" width="3" height="36"/><rect x="5" y="0" width="1" height="36"/>
-                  <rect x="9" y="0" width="4" height="36"/><rect x="16" y="0" width="2" height="36"/>
-                  <rect x="21" y="0" width="1" height="36"/><rect x="25" y="0" width="5" height="36"/>
-                  <rect x="33" y="0" width="2" height="36"/><rect x="38" y="0" width="3" height="36"/>
-                  <rect x="44" y="0" width="1" height="36"/><rect x="48" y="0" width="4" height="36"/>
-                  <rect x="55" y="0" width="2" height="36"/><rect x="60" y="0" width="1" height="36"/>
-                  <rect x="64" y="0" width="5" height="36"/><rect x="72" y="0" width="2" height="36"/>
-                  <rect x="77" y="0" width="3" height="36"/><rect x="83" y="0" width="1" height="36"/>
-                  <rect x="87" y="0" width="4" height="36"/><rect x="94" y="0" width="2" height="36"/>
-                  <rect x="99" y="0" width="5" height="36"/><rect x="107" y="0" width="1" height="36"/>
-                  <rect x="111" y="0" width="3" height="36"/><rect x="117" y="0" width="2" height="36"/>
-                  <rect x="122" y="0" width="4" height="36"/><rect x="129" y="0" width="1" height="36"/>
-                  <rect x="133" y="0" width="5" height="36"/><rect x="141" y="0" width="2" height="36"/>
-                  <rect x="146" y="0" width="3" height="36"/><rect x="152" y="0" width="1" height="36"/>
-                  <rect x="156" y="0" width="4" height="36"/><rect x="163" y="0" width="2" height="36"/>
-                  <rect x="168" y="0" width="5" height="36"/><rect x="176" y="0" width="1" height="36"/>
-                  <rect x="180" y="0" width="3" height="36"/><rect x="186" y="0" width="2" height="36"/>
-                  <rect x="191" y="0" width="4" height="36"/><rect x="197" y="0" width="3" height="36"/>
-                </svg>
-                <p class="text-[9px] tracking-[0.25em] text-zinc-500 mt-1">THANK YOU FOR GHOSTING</p>
-              </div>
-            </div>
-            <!-- Jagged Bottom Edge -->
-            <div class="receipt-jagged"></div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="mt-5 space-y-2.5">
-            <button
-              type="button"
-              onclick="startEatingFlow()"
-              class="w-full py-3.5 rounded-2xl bg-ghost-mint hover:bg-[#33f7b3] text-zinc-950 font-display font-extrabold text-sm shadow-lg shadow-[#00F5A0]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-            >
-              <span>Start Eating (Bite-by-Bite)</span>
-              <span>→</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="shareReceipt()"
-              class="w-full py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white font-bold text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-            >
-              <span>📤</span>
-              <span>Share Receipt</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- SCREEN 3: BITE-BY-BITE VIRTUAL EATING                 -->
-        <!-- ===================================================== -->
-        <section id="screen-eating" class="screen hidden p-4 pb-10 min-h-full flex flex-col justify-between animate-fade-in">
-          <div>
-            <!-- Top Row: Back + Sound Toggle + Avatar Mode Pill -->
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <button type="button" onclick="navigateTo('receipt')" class="text-xs font-bold text-zinc-400 hover:text-white py-1.5 px-2.5 rounded-full bg-zinc-900 border border-white/10">
-                ← Receipt
-              </button>
-
-              <button
-                type="button"
-                id="sound-toggle-btn"
-                onclick="toggleSound()"
-                class="flex items-center gap-1.5 text-[11px] font-bold py-1.5 px-3 rounded-full bg-zinc-900 border border-white/10 text-zinc-200 hover:border-ghost-mint/50 transition-colors"
-              >
-                <span id="sound-icon">🔊</span>
-                <span id="sound-label">Crunch ON</span>
-              </button>
-            </div>
-
-            <!-- Item Title & Toppings -->
-            <div class="text-center mb-3">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-ghost-mint" id="eating-kitchen-label">Smash &amp; Stack</span>
-              <h2 class="font-display text-xl font-extrabold text-white leading-tight mt-0.5" id="eating-item-name">
-                Double Smash Burger &amp; Fries
-              </h2>
-              <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1" id="eating-item-toppings">With no extras</p>
-            </div>
-
-            <!-- Live Craving Meter -->
-            <div class="glass rounded-2xl p-3 mb-4">
-              <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
-                <span class="text-zinc-400">Craving Meter</span>
-                <span id="craving-meter-label" class="text-ghost-coral">100% Hangry</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-zinc-800 overflow-hidden p-0.5">
-                <div
-                  id="craving-meter-bar"
-                  class="h-full rounded-full transition-all duration-300"
-                  style="width: 100%; background: linear-gradient(90deg, #00F5A0 0%, #FFB347 50%, #FF5E62 100%);"
-                ></div>
-              </div>
-              <div class="flex items-center justify-between text-[10px] text-zinc-500 font-semibold mt-1.5">
-                <span id="bite-counter-text">Bite 0 of 6</span>
-                <span class="text-ghost-mint font-bold" id="eating-live-cal">0 cal saved</span>
-              </div>
-            </div>
-
-            <!-- Interactive Food Stage with Bite-Mask Clip -->
-            <div class="relative flex items-center justify-center my-2">
-              <div id="bite-fx-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
-
-              <button
-                type="button"
-                id="food-stage-btn"
-                onclick="takeBite()"
-                class="relative w-56 h-56 rounded-full bg-gradient-to-br from-zinc-900 via-[#16161c] to-zinc-950 border-2 border-white/10 hover:border-ghost-mint/40 flex items-center justify-center shadow-[0_0_60px_-15px_rgba(0,245,160,0.2)] active:scale-95 transition-transform focus:outline-none overflow-hidden"
-              >
-                <!-- Subtle radial glow behind food -->
-                <div class="absolute inset-4 rounded-full bg-ghost-mint/5 blur-xl"></div>
-
-                <!-- Food visual container -->
-                <div id="food-visual-wrapper" class="relative w-44 h-44 flex items-center justify-center transition-transform duration-200">
-                  <span id="food-main-emoji" class="text-[122px] leading-none select-none drop-shadow-2xl">🍔</span>
-
-                  <!-- Dynamic Bite Cutout SVG Overlay (punches dark bite marks out of the food) -->
-                  <svg id="bite-mask-svg" viewBox="0 0 200 200" class="absolute inset-0 w-full h-full pointer-events-none">
-                    <!-- Bite circles added progressively by JS -->
-                  </svg>
-                </div>
-
-                <!-- Subtle tap badge -->
-                <span class="absolute bottom-3 px-2.5 py-0.5 rounded-full bg-black/70 border border-white/10 text-[10px] font-bold text-zinc-300">
-                  Tap food to chomp
-                </span>
-              </button>
-            </div>
-
-            <!-- Avatar Mode Preview Toggle Pill -->
-            <div class="flex flex-col items-center mt-3">
-              <button
-                type="button"
-                onclick="toggleAvatarCard()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-purple-500/35 text-[11px] font-bold text-purple-300 hover:bg-purple-500/10 transition-colors"
-              >
-                <span>🧑‍🎤</span>
-                <span>Avatar Mode • Coming Soon</span>
-              </button>
-
-              <!-- Collapsible Avatar Preview Card -->
-              <div id="avatar-preview-card" class="hidden w-full mt-2.5 glass rounded-2xl p-3 border border-purple-500/30 animate-fade-in">
-                <div class="flex items-center gap-3">
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/30 to-pink-500/20 border border-purple-400/30 flex items-center justify-center shrink-0">
-                    <!-- Stylized face silhouette SVG -->
-                    <svg class="w-7 h-7 text-purple-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                      <circle cx="12" cy="8" r="4"/>
-                      <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-                  <div class="text-left">
-                    <p class="text-xs font-bold text-white">Selfie Avatar Eater</p>
-                    <p class="text-[10px] text-zinc-400 leading-snug mt-0.5">
-                      Soon you’ll upload a quick selfie and watch your custom cartoon avatar actually take the bites with chewing expressions.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Primary Bite Action Button -->
-          <div class="mt-4">
-            <button
-              type="button"
-              id="take-bite-btn"
-              onclick="takeBite()"
-              class="w-full py-4 rounded-2xl bg-ghost-mint hover:bg-[#33f7b3] text-zinc-950 font-display font-extrabold text-base shadow-xl shadow-[#00F5A0]/25 active:scale-[0.97] transition-all"
-            >
-              Take a Bite 😋
-            </button>
-          </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- SCREEN 4: DONE / BRAG ON SOCIALS (VICTORY CARD)       -->
-        <!-- ===================================================== -->
-        <section id="screen-victory" class="screen hidden p-4 pb-10 animate-fade-in">
-          <!-- Screenshot-ready Brag Card -->
-          <div class="rounded-3xl p-6 text-center border border-[#00F5A0]/35 bg-gradient-to-b from-[#11241d] via-[#121216] to-[#0b0b0e] shadow-[0_0_50px_-15px_rgba(0,245,160,0.3)] relative overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-36 h-36 bg-ghost-mint/15 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-ghost-coral/15 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div class="relative">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-ghost-mint mb-3">
-                <span>👻 CraveGhost Receipt</span>
-              </div>
-
-              <h2 class="font-display text-3xl font-black text-white tracking-tight">
-                Craving Ghosted! 👻
-              </h2>
-
-              <div class="my-4 inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-zinc-900/80 border border-white/10 text-5xl shadow-inner" id="victory-emoji">
-                🍔
-              </div>
-
-              <p class="font-display text-base font-extrabold text-white px-2" id="victory-item-summary">
-                Double Smash Burger &amp; Fries
-              </p>
-              <p class="text-[11px] text-zinc-400 mt-0.5 px-3" id="victory-toppings-summary">
-                w/ Crispy Bacon &amp; Roasted Green Chili
-              </p>
-
-              <!-- Big Victory Stats Grid -->
-              <div class="grid grid-cols-3 gap-2 mt-5">
-                <div class="rounded-2xl bg-black/50 border border-white/10 p-3">
-                  <p class="text-[9px] uppercase font-bold text-zinc-500">Cal Avoided</p>
-                  <p class="font-display text-base font-extrabold text-ghost-mint mt-0.5" id="victory-cal">0</p>
-                </div>
-                <div class="rounded-2xl bg-black/50 border border-white/10 p-3">
-                  <p class="text-[9px] uppercase font-bold text-zinc-500">$ Saved</p>
-                  <p class="font-display text-base font-extrabold text-white mt-0.5" id="victory-money">$0</p>
-                </div>
-                <div class="rounded-2xl bg-black/50 border border-white/10 p-3">
-                  <p class="text-[9px] uppercase font-bold text-zinc-500">Streak</p>
-                  <p class="font-display text-base font-extrabold text-amber-300 mt-0.5" id="victory-streak">1🔥</p>
-                </div>
-              </div>
-
-              <p class="text-[10px] text-zinc-500 font-semibold mt-4">
-                CALORIES EATEN: 0 • ALL-TIME SAVED: <span id="victory-alltime-money" class="text-zinc-300">$0.00</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Brag Actions -->
-          <div class="mt-4 space-y-2.5">
-            <button
-              type="button"
-              onclick="shareVictoryToSocials()"
-              class="w-full py-3.5 rounded-2xl bg-ghost-mint hover:bg-[#33f7b3] text-zinc-950 font-display font-extrabold text-sm shadow-lg shadow-[#00F5A0]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-            >
-              <span>📲</span>
-              <span>Share to Socials</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="copyBragCaption()"
-              class="w-full py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white font-bold text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-            >
-              <span>📋</span>
-              <span>Copy Brag Caption</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="ghostAnotherCraving()"
-              class="w-full py-3 rounded-2xl bg-transparent hover:bg-white/5 border border-white/10 text-zinc-300 font-bold text-sm active:scale-[0.98] transition-all"
-            >
-              Ghost Another Craving
-            </button>
-          </div>
-
-          <!-- Caption Preview Box -->
-          <div class="mt-3 p-3 rounded-xl bg-zinc-900/70 border border-white/5">
-            <p class="text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-1">Caption Preview</p>
-            <p id="brag-caption-preview" class="text-[11px] text-zinc-300 leading-relaxed italic"></p>
-          </div>
-        </section>
-
-      </main>
-
-      <!-- Floating Cart Bar (Visible on Menu screen when cart has items) -->
-      <div id="floating-cart-bar" class="hidden absolute bottom-4 inset-x-4 z-30">
-        <button
-          type="button"
-          onclick="openReceiptFromCart()"
-          class="w-full py-3 px-4 rounded-2xl bg-ghost-mint text-zinc-950 shadow-2xl shadow-[#00F5A0]/30 flex items-center justify-between font-display font-extrabold text-sm active:scale-[0.98] transition-transform"
-        >
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-zinc-950 text-ghost-mint text-xs flex items-center justify-center" id="cart-count-badge">1</span>
-            <span>View Fake Receipt</span>
-          </div>
-          <span id="cart-total-badge">$0.00</span>
-        </button>
+    <div class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-label">Streak</div>
+        <div class="stat-value" id="statStreak">1 DAY</div>
       </div>
-
-      <!-- ===================================================== -->
-      <!-- CUSTOMIZE DRAWER / MODAL                              -->
-      <!-- ===================================================== -->
-      <div id="customize-modal" class="hidden absolute inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-sm">
-        <div class="animate-slide-up bg-[#141418] border-t border-white/15 rounded-t-[28px] max-h-[88%] flex flex-col overflow-hidden">
-          <!-- Drag Handle -->
-          <div class="flex justify-center pt-2.5 pb-1 shrink-0">
-            <div class="w-10 h-1 rounded-full bg-zinc-700"></div>
-          </div>
-
-          <!-- Modal Header -->
-          <div class="px-5 pt-2 pb-3 flex items-start justify-between border-b border-white/5 shrink-0">
-            <div class="flex items-center gap-3">
-              <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-3xl" id="modal-item-emoji">🍔</div>
-              <div>
-                <p class="text-[10px] uppercase tracking-widest font-bold text-ghost-mint" id="modal-item-kitchen">Smash &amp; Stack</p>
-                <h3 class="font-display text-lg font-extrabold text-white leading-tight" id="modal-item-name">Item Name</h3>
-                <p class="text-xs text-zinc-400 mt-0.5" id="modal-item-base">Base: $13.50 • 1,180 cal</p>
-              </div>
-            </div>
-            <button type="button" onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-sm font-bold hover:text-white">
-              ✕
-            </button>
-          </div>
-
-          <!-- Scrollable Toppings List -->
-          <div class="flex-1 overflow-y-auto no-scrollbar px-5 py-4">
-            <div class="flex items-center justify-between mb-2.5">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Customize Toppings</h4>
-              <span class="text-[10px] font-semibold text-ghost-mint">Tap to toggle</span>
-            </div>
-            <div id="modal-toppings-list" class="space-y-2">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Modal Footer Buttons -->
-          <div class="p-4 pt-3 border-t border-white/10 bg-[#101014] shrink-0 space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold px-1 mb-1">
-              <span class="text-zinc-400">Updated Virtual Total</span>
-              <div>
-                <span class="text-ghost-mint mr-2" id="modal-live-cal">1,180 cal</span>
-                <span class="text-white text-sm" id="modal-live-price">$13.50</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onclick="addCustomizedToCart(false)"
-                class="py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white font-bold text-xs active:scale-[0.98] transition-all"
-              >
-                Add to Virtual Order
-              </button>
-              <button
-                type="button"
-                onclick="addCustomizedToCart(true)"
-                class="py-3 rounded-xl bg-ghost-mint hover:bg-[#33f7b3] text-zinc-950 font-display font-extrabold text-xs shadow-lg shadow-[#00F5A0]/20 active:scale-[0.98] transition-all"
-              >
-                Order Now →
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-label">Saved</div>
+        <div class="stat-value" id="statMoney">$0.00</div>
       </div>
-
-      <!-- Toast Notification (No alert() ever) -->
-      <div
-        id="toast"
-        class="pointer-events-none opacity-0 transition-all duration-200 absolute top-16 inset-x-4 z-50 flex justify-center"
-      >
-        <div class="px-4 py-2 rounded-full bg-zinc-900 border border-ghost-mint/40 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
-          <span id="toast-icon">✅</span>
-          <span id="toast-msg">Copied!</span>
-        </div>
+      <div class="stat-card">
+        <div class="stat-label">Avoided</div>
+        <div class="stat-value" id="statCals">0 kcal</div>
       </div>
-
-      <!-- Home Indicator Bar (Desktop polish) -->
-      <div class="desktop-only shrink-0 h-5 bg-ghost-bg flex items-center justify-center">
-        <div class="w-32 h-1 rounded-full bg-white/25"></div>
-      </div>
-
     </div>
+
+    <!-- VIEW: MENU -->
+    <main id="view-menu" class="view active">
+      <div class="pills" id="categoryPills"></div>
+
+      <div class="menu-hero">
+        <img id="heroImg" src="" alt="Food preview" />
+        <div class="menu-hero-body">
+          <h2 id="heroTitle">Smash & Stack Double</h2>
+          <p id="heroDesc">Double seared patties, melted American cheese, caramelized edges, toasted brioche.</p>
+        </div>
+      </div>
+
+      <div class="section-title">Topping Add-ons</div>
+      <div class="topping-list" id="toppingList"></div>
+
+      <div class="summary-bar">
+        <span id="liveCals">Total: 780 kcal</span>
+        <span id="livePrice">$9.50 virtual</span>
+      </div>
+
+      <button class="btn-primary" onclick="startEating()">TAKE FIRST VIRTUAL BITE 👻</button>
+    </main>
+
+    <!-- VIEW: EAT -->
+    <main id="view-eat" class="view">
+      <div class="stage-wrap">
+        <svg class="food-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <mask id="biteMask">
+              <rect width="400" height="260" fill="white" />
+              <g id="biteCutouts"></g>
+            </mask>
+          </defs>
+          <image id="eatImg" href="" width="400" height="260" preserveAspectRatio="xMidYMid slice" mask="url(#biteMask)" />
+        </svg>
+        <div class="float-layer" id="floatLayer"></div>
+      </div>
+
+      <div class="meter-card">
+        <div class="stat-label">Craving Satisfaction Meter</div>
+        <div class="meter-ring" id="meterRing">
+          <div class="meter-inner">
+            <div class="meter-pct" id="meterPct">0%</div>
+            <div class="meter-sub" id="meterStatus">Hangry</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-around; font-size:12px; color:var(--muted);">
+          <span>Avoided: <strong id="sessionCals" style="color:var(--text);">0 kcal</strong></span>
+          <span>Saved: <strong id="sessionMoney" style="color:var(--green);">$0.00</strong></span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="biteBtn" onclick="takeBite()">TAP TO TAKE BITE #1</button>
+
+      <div class="eat-controls">
+        <button class="btn-secondary" id="soundToggle" onclick="toggleSound()">🔊 Crunch Sound ON</button>
+        <button class="btn-secondary" onclick="switchView('receipt')">🧾 View Receipt</button>
+      </div>
+    </main>
+
+    <!-- VIEW: RECEIPT -->
+    <main id="view-receipt" class="view">
+      <div class="receipt-paper">
+        <div class="receipt-stamp">100% ZERO CALORIES<br>CRAVING AVERTED 👻</div>
+        <div style="text-align:center; font-size:11px; margin-bottom:10px;" id="receiptId">ORDER #CG-4821</div>
+        <div id="receiptItems"></div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row"><strong>TOTAL VIRTUAL COST</strong><strong id="recPrice">$0.00</strong></div>
+        <div class="receipt-row"><strong>CALORIES AVOIDED</strong><strong id="recCals">0 kcal</strong></div>
+        <div class="receipt-row"><span>GUILT / REGRET</span><span>0%</span></div>
+        <div style="text-align:center; margin-top:10px;">
+          <span class="paid-badge">PAID IN ZERO CALORIES • CRAVEGHOST</span>
+        </div>
+      </div>
+
+      <div class="brag-card">
+        <h3>Victory / Brag Card</h3>
+        <p id="bragText" style="margin:0; font-size:13px; line-height:1.45;"></p>
+        <div class="avatar-teaser">🙂 Avatar Mode • Coming Soon</div>
+      </div>
+
+      <button class="btn-primary" style="margin-bottom:8px;" onclick="shareBrag()">SHARE TO INSTAGRAM / TIKTOK</button>
+      <button class="btn-secondary" onclick="copyBrag()">Copy Brag Caption</button>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-menu" onclick="switchView('menu')">
+        <span class="ico">🍔</span><span>Menu</span>
+      </button>
+      <button class="nav-btn" id="nav-eat" onclick="switchView('eat')">
+        <span class="ico">😋</span><span>Eat</span>
+      </button>
+      <button class="nav-btn" id="nav-receipt" onclick="switchView('receipt')">
+        <span class="ico">🧾</span><span>Receipt</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast">Copied!</div>
   </div>
 
-  <!-- Application Logic -->
   <script>
-    // =========================================================
-    // 1. MENU DATA (Zero brand names — generic lookalikes only)
-    // =========================================================
-    const CATEGORIES = [
-      'All',
-      'Burgers & Fries',
-      'Tacos & Burritos',
-      'Crispy Chicken',
-      'Late-Night Extras'
-    ];
-
-    const TOPPING_SETS = {
-      burgers: [
-        { id: 'b-bacon', name: 'Crispy Bacon', price: 2.00, cal: 160, emoji: '🥓' },
-        { id: 'b-mush', name: 'Sautéed Mushrooms', price: 1.25, cal: 70, emoji: '🍄' },
-        { id: 'b-chili', name: 'Roasted Green Chili', price: 1.50, cal: 45, emoji: '🌶️' },
-        { id: 'b-cheese', name: 'Extra Melted Cheese', price: 1.00, cal: 110, emoji: '🧀' },
-        { id: 'b-sauce', name: 'Secret Sauce', price: 0.50, cal: 90, emoji: '🥣' },
-        { id: 'b-rings', name: 'Onion Rings on top', price: 1.75, cal: 180, emoji: '🧅' }
-      ],
-      tacos: [
-        { id: 't-chili', name: 'Roasted Green Chili', price: 1.50, cal: 45, emoji: '🌶️' },
-        { id: 't-guac', name: 'Guacamole', price: 2.25, cal: 150, emoji: '🥑' },
-        { id: 't-queso', name: 'Queso Pour', price: 1.75, cal: 140, emoji: '🧀' },
-        { id: 't-bacon', name: 'Crispy Bacon Bits', price: 1.50, cal: 120, emoji: '🥓' },
-        { id: 't-sour', name: 'Extra Sour Cream', price: 0.75, cal: 60, emoji: '🥛' }
-      ],
-      chicken: [
-        { id: 'c-honey', name: 'Spicy Honey Glaze', price: 0.75, cal: 80, emoji: '🍯' },
-        { id: 'c-bacon', name: 'Crispy Bacon', price: 2.00, cal: 160, emoji: '🥓' },
-        { id: 'c-pickles', name: 'Extra Pickles', price: 0.00, cal: 10, emoji: '🥒' },
-        { id: 'c-dip', name: 'Ranch / House Dip', price: 0.75, cal: 140, emoji: '🥣' },
-        { id: 'c-waffle', name: 'Waffle Fries Upgrade', price: 2.50, cal: 240, emoji: '🍟' }
-      ]
-    };
-
-    const MENU_ITEMS = [
+    const MENU = [
       {
-        id: 'double-smash',
-        name: 'Double Smash Burger & Fries',
-        kitchen: 'Smash & Stack',
-        category: 'Burgers & Fries',
-        toppingSet: 'burgers',
-        price: 13.50,
-        cal: 1180,
-        emoji: '🍔',
-        accent: 'from-orange-500/20 to-red-500/10',
-        desc: 'Two lacy-edged crispy patties, melted American, toasted bun & golden fries.'
+        id: 'burger',
+        label: 'Smash Burger',
+        name: 'Smash & Stack Double',
+        desc: 'Crispy-edged double smash patties, melted cheese, house sauce, brioche bun.',
+        basePrice: 9.50,
+        baseCals: 780,
+        img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
+        toppings: [
+          { id: 'bacon', name: 'Extra Crispy Bacon', cals: 140, price: 1.50, selected: true },
+          { id: 'shrooms', name: 'Sautéed Mushrooms', cals: 60, price: 0.75, selected: false },
+          { id: 'chili', name: 'Roasted Green Chili', cals: 20, price: 0.50, selected: true },
+          { id: 'fries', name: 'Upgrade to Waffle Fries', cals: 380, price: 2.25, selected: false }
+        ]
       },
       {
-        id: 'street-taco-trio',
-        name: 'Street Taco Trio',
-        kitchen: 'Late-Night Cantina',
-        category: 'Tacos & Burritos',
-        toppingSet: 'tacos',
-        price: 10.25,
-        cal: 690,
-        emoji: '🌮',
-        accent: 'from-yellow-500/20 to-orange-500/10',
-        desc: 'Three charred carne street tacos with diced onions, cilantro & lime.'
+        id: 'tacos',
+        label: 'Birria Tacos',
+        name: 'Late-Night Cantina Trio',
+        desc: 'Three crispy dipped street tacos loaded with slow-braised beef and melted cheese.',
+        basePrice: 11.00,
+        baseCals: 820,
+        img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80',
+        toppings: [
+          { id: 'guac', name: 'Fresh Guacamole', cals: 120, price: 1.50, selected: true },
+          { id: 'queso', name: 'Side of Warm Queso', cals: 240, price: 2.00, selected: false },
+          { id: 'salsa', name: 'Fire-Roasted Salsa Verde', cals: 15, price: 0.00, selected: true }
+        ]
       },
       {
-        id: 'smothered-burrito',
-        name: 'Smothered Mega Burrito',
-        kitchen: 'Late-Night Cantina',
-        category: 'Tacos & Burritos',
-        toppingSet: 'tacos',
-        price: 12.75,
-        cal: 1040,
-        emoji: '🌯',
-        accent: 'from-amber-500/20 to-red-500/10',
-        desc: 'Massive grilled flour tortilla stuffed with rice, beans, beef & molten cheese.'
-      },
-      {
-        id: 'pickle-chicken',
-        name: 'Crispy Pickle-Brined Chicken Sandwich',
-        kitchen: 'Cluck House',
-        category: 'Crispy Chicken',
-        toppingSet: 'chicken',
-        price: 9.95,
-        cal: 760,
-        emoji: '🥪',
-        accent: 'from-rose-500/20 to-orange-500/10',
-        desc: 'Hand-breaded juicy filet, buttered brioche bun & crunchy dill chips.'
-      },
-      {
-        id: 'waffle-fries-box',
-        name: 'Waffle Fries & Dip Box',
-        kitchen: 'Cluck House',
-        category: 'Late-Night Extras',
-        toppingSet: 'chicken',
-        price: 5.45,
-        cal: 520,
-        emoji: '🍟',
-        accent: 'from-yellow-400/20 to-amber-500/10',
-        desc: 'Crisscrossed sea-salted waffle cuts served hot with signature house dip.'
-      },
-      {
-        id: 'spicy-nuggets',
-        name: 'Spicy Chicken Nuggets (12-pc)',
-        kitchen: 'Cluck House',
-        category: 'Crispy Chicken',
-        toppingSet: 'chicken',
-        price: 8.95,
-        cal: 610,
-        emoji: '🍗',
-        accent: 'from-red-500/20 to-pink-500/10',
-        desc: 'Twelve bite-sized spicy golden nuggets built for late-night dipping.'
+        id: 'chicken',
+        label: 'Spicy Cluck',
+        name: 'Cluck House Deluxe',
+        desc: 'Pressure-fried spiced chicken fillet, buttered bun, dill pickles, tangy sauce.',
+        basePrice: 8.75,
+        baseCals: 690,
+        img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80',
+        toppings: [
+          { id: 'honey', name: 'Spicy Honey Glaze', cals: 90, price: 0.75, selected: true },
+          { id: 'bacon2', name: 'Smoked Bacon Strip', cals: 110, price: 1.25, selected: false },
+          { id: 'waffle2', name: 'Large Waffle Fries', cals: 410, price: 2.50, selected: false }
+        ]
       }
     ];
 
-    // =========================================================
-    // 2. PERSISTENT STATE (localStorage)
-    // =========================================================
-    const STORAGE_KEY = 'craveghost_app_stats_v1';
-    let stats = { totalCal: 0, totalMoney: 0, streak: 0 };
-
-    function loadStats() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) stats = { ...stats, ...JSON.parse(saved) };
-      } catch (e) { /* ignore storage errors */ }
-      updateStatsUI();
-    }
-
-    function saveStats() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-      } catch (e) { /* ignore storage errors */ }
-      updateStatsUI();
-    }
-
-    function updateStatsUI() {
-      document.getElementById('stat-pill-cal').textContent = `${stats.totalCal.toLocaleString()} cal`;
-      document.getElementById('stat-pill-money').textContent = `$${stats.totalMoney.toFixed(2)} saved`;
-      document.getElementById('streak-badge').textContent = `Streak: ${stats.streak}`;
-    }
-
-    // =========================================================
-    // 3. APP RUNTIME STATE
-    // =========================================================
-    let activeCategory = 'All';
-    let customizingItem = null;
-    let selectedToppingIds = new Set();
-    let cart = [];
-    let currentOrderNumber = '';
-    let soundEnabled = true;
-
-    // Eating session state
-    const TOTAL_BITES = 6;
-    let bitesTaken = 0;
-    let sessionOrderSummary = null;
-
-    // Bite-mask coordinates inside 200x200 SVG to literally "chomp" chunks off
-    const BITE_CIRCLES = [
-      { cx: 152, cy: 52, r: 38 },
-      { cx: 162, cy: 112, r: 42 },
-      { cx: 112, cy: 36, r: 42 },
-      { cx: 52, cy: 62, r: 44 },
-      { cx: 122, cy: 148, r: 48 },
-      { cx: 68, cy: 132, r: 54 }
+    const BITE_POINTS = [
+      [85, 65, 38], [150, 50, 42], [235, 58, 44],
+      [310, 82, 42], [115, 130, 46], [200, 140, 52],
+      [285, 155, 50], [180, 200, 60]
     ];
 
-    // =========================================================
-    // 4. WEB AUDIO API CRUNCH SOUND EFFECT (No external URLs)
-    // =========================================================
-    let audioCtx = null;
+    let currentIdx = 0;
+    let bites = 0;
+    let soundOn = true;
+    let orderId = '#CG-' + Math.floor(1000 + Math.random() * 9000);
+    let savedStats = JSON.parse(localStorage.getItem('cg_stats') || '{"cals":0,"money":0,"streak":1}');
 
-    function playCrunchSound(isFinal = false) {
-      if (!soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+    function updateGlobalStats() {
+      document.getElementById('statStreak').textContent = savedStats.streak + (savedStats.streak === 1 ? ' DAY' : ' DAYS');
+      document.getElementById('statMoney').textContent = '$' + savedStats.money.toFixed(2);
+      document.getElementById('statCals').textContent = savedStats.cals.toLocaleString() + ' kcal';
+      localStorage.setItem('cg_stats', JSON.stringify(savedStats));
+    }
 
-        const now = audioCtx.currentTime;
-        const duration = isFinal ? 0.22 : 0.11;
-        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-
-        for (let i = 0; i < bufferSize; i++) {
-          const env = Math.pow(1 - i / bufferSize, 1.8);
-          data[i] = (Math.random() * 2 - 1) * env * 0.5;
+    function getOrderTotals() {
+      const item = MENU[currentIdx];
+      let cals = item.baseCals;
+      let price = item.basePrice;
+      const chosen = [];
+      item.toppings.forEach(t => {
+        if (t.selected) {
+          cals += t.cals;
+          price += t.price;
+          chosen.push(t);
         }
-
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(isFinal ? 1300 : 950 + Math.random() * 400, now);
-        filter.Q.value = 1.4;
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.35, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        noise.start(now);
-
-        // Happy chime on final bite
-        if (isFinal) {
-          const osc = audioCtx.createOscillator();
-          const oscGain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now + 0.05); // C5
-          osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.25); // C6
-          oscGain.gain.setValueAtTime(0.18, now + 0.05);
-          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-          osc.connect(oscGain);
-          oscGain.connect(audioCtx.destination);
-          osc.start(now + 0.05);
-          osc.stop(now + 0.42);
-        }
-      } catch (e) { /* audio not supported or blocked */ }
+      });
+      return { item, cals, price, chosen };
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = soundEnabled ? 'Crunch ON' : 'Muted';
-    }
+    function renderMenu() {
+      const pills = document.getElementById('categoryPills');
+      pills.innerHTML = MENU.map((m, i) =>
+        `<button class="pill ${i === currentIdx ? 'active' : ''}" onclick="selectItem(${i})">${m.label}</button>`
+      ).join('');
 
-    // =========================================================
-    // 5. NAVIGATION & TOAST
-    // =========================================================
-    function navigateTo(screenId) {
-      document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`screen-${screenId}`).classList.remove('hidden');
-      document.getElementById('app-viewport').scrollTop = 0;
+      const item = MENU[currentIdx];
+      document.getElementById('heroImg').src = item.img;
+      document.getElementById('heroTitle').textContent = item.name;
+      document.getElementById('heroDesc').textContent = item.desc;
+      document.getElementById('eatImg').setAttribute('href', item.img);
 
-      // Floating cart bar only visible on menu screen when cart is non-empty
-      updateFloatingCartBar(screenId === 'menu');
-    }
-
-    let toastTimer = null;
-    function showToast(msg, icon = '✅') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) { /* ignore */ }
-      document.body.removeChild(ta);
-    }
-
-    // =========================================================
-    // 6. MENU RENDERING & CATEGORIES
-    // =========================================================
-    function renderCategoryPills() {
-      const container = document.getElementById('category-pills');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat === activeCategory;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat}')"
-            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-              isActive
-                ? 'bg-ghost-mint text-zinc-950 shadow-md shadow-[#00F5A0]/20'
-                : 'bg-zinc-900 text-zinc-400 border border-white/10 hover:text-white'
-            }"
-          >${cat}</button>
-        `;
-      }).join('');
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategoryPills();
-      renderMenuList();
-    }
-
-    function renderMenuList() {
-      const list = document.getElementById('menu-list');
-      const filtered = activeCategory === 'All'
-        ? MENU_ITEMS
-        : MENU_ITEMS.filter(item => item.category === activeCategory);
-
-      list.innerHTML = filtered.map(item => `
-        <button
-          type="button"
-          onclick="openCustomizeModal('${item.id}')"
-          class="w-full text-left glass rounded-2xl p-3.5 flex items-center gap-3.5 hover:border-ghost-mint/40 active:scale-[0.985] transition-all"
-        >
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${item.accent} border border-white/10 flex items-center justify-center text-4xl shrink-0">
-            ${item.emoji}
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-ghost-mint">${item.kitchen}</p>
-            <h3 class="font-display font-extrabold text-sm text-white leading-snug truncate">${item.name}</h3>
-            <p class="text-[11px] text-zinc-400 line-clamp-1 mt-0.5">${item.desc}</p>
-            <div class="flex items-center gap-2 mt-1.5">
-              <span class="text-xs font-extrabold text-white">$${item.price.toFixed(2)}</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">${item.cal.toLocaleString()} cal</span>
+      const list = document.getElementById('toppingList');
+      list.innerHTML = item.toppings.map((t, ti) => `
+        <div class="topping-item ${t.selected ? 'selected' : ''}" onclick="toggleTopping(${ti})">
+          <div class="topping-left">
+            <div>
+              <div>${t.name}</div>
+              <div class="topping-meta">+${t.cals} kcal • +$${t.price.toFixed(2)}</div>
             </div>
           </div>
-          <div class="w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-ghost-mint font-bold text-lg shrink-0">
-            +
-          </div>
-        </button>
+          <div class="checkbox">✓</div>
+        </div>
       `).join('');
+
+      const { cals, price } = getOrderTotals();
+      document.getElementById('liveCals').textContent = `Total: ${cals.toLocaleString()} kcal`;
+      document.getElementById('livePrice').textContent = `$${price.toFixed(2)} virtual`;
+      renderReceipt();
     }
 
-    // =========================================================
-    // 7. CUSTOMIZE MODAL LOGIC
-    // =========================================================
-    function openCustomizeModal(itemId) {
-      customizingItem = MENU_ITEMS.find(i => i.id === itemId);
-      if (!customizingItem) return;
-
-      selectedToppingIds = new Set();
-      document.getElementById('modal-item-emoji').textContent = customizingItem.emoji;
-      document.getElementById('modal-item-kitchen').textContent = customizingItem.kitchen;
-      document.getElementById('modal-item-name').textContent = customizingItem.name;
-      document.getElementById('modal-item-base').textContent = `Base: $${customizingItem.price.toFixed(2)} • ${customizingItem.cal.toLocaleString()} cal`;
-
-      renderModalToppings();
-      updateModalTotals();
-      document.getElementById('customize-modal').classList.remove('hidden');
+    function selectItem(i) {
+      currentIdx = i;
+      bites = 0;
+      document.getElementById('biteCutouts').innerHTML = '';
+      renderMenu();
+      updateMeter();
     }
 
-    function closeCustomizeModal() {
-      document.getElementById('customize-modal').classList.add('hidden');
+    function toggleTopping(ti) {
+      MENU[currentIdx].toppings[ti].selected = !MENU[currentIdx].toppings[ti].selected;
+      renderMenu();
     }
 
-    function renderModalToppings() {
-      const toppings = TOPPING_SETS[customizingItem.toppingSet] || [];
-      const container = document.getElementById('modal-toppings-list');
-
-      container.innerHTML = toppings.map(t => {
-        const checked = selectedToppingIds.has(t.id);
-        return `
-          <button
-            type="button"
-            onclick="toggleTopping('${t.id}')"
-            class="w-full flex items-center justify-between p-3 rounded-xl border transition-all active:scale-[0.99] ${
-              checked
-                ? 'bg-[#00F5A0]/10 border-ghost-mint/60'
-                : 'bg-zinc-900/90 border-white/5 hover:border-white/20'
-            }"
-          >
-            <div class="flex items-center gap-2.5">
-              <span class="text-lg">${t.emoji}</span>
-              <div class="text-left">
-                <p class="text-xs font-bold text-white">${t.name}</p>
-                <p class="text-[10px] text-zinc-400">+$${t.price.toFixed(2)} • +${t.cal} cal</p>
-              </div>
-            </div>
-            <div class="w-5 h-5 rounded-full flex items-center justify-center border text-[11px] font-bold ${
-              checked
-                ? 'bg-ghost-mint border-ghost-mint text-zinc-950'
-                : 'border-zinc-600 text-transparent'
-            }">✓</div>
-          </button>
-        `;
-      }).join('');
+    function startEating() {
+      bites = 0;
+      orderId = '#CG-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('biteCutouts').innerHTML = '';
+      updateMeter();
+      switchView('eat');
     }
 
-    function toggleTopping(toppingId) {
-      if (selectedToppingIds.has(toppingId)) {
-        selectedToppingIds.delete(toppingId);
-      } else {
-        selectedToppingIds.add(toppingId);
-      }
-      renderModalToppings();
-      updateModalTotals();
-    }
-
-    function getCustomizedTotals() {
-      const toppings = (TOPPING_SETS[customizingItem.toppingSet] || [])
-        .filter(t => selectedToppingIds.has(t.id));
-      const extraPrice = toppings.reduce((sum, t) => sum + t.price, 0);
-      const extraCal = toppings.reduce((sum, t) => sum + t.cal, 0);
-      return {
-        toppings,
-        totalPrice: customizingItem.price + extraPrice,
-        totalCal: customizingItem.cal + extraCal
-      };
-    }
-
-    function updateModalTotals() {
-      const { totalPrice, totalCal } = getCustomizedTotals();
-      document.getElementById('modal-live-cal').textContent = `${totalCal.toLocaleString()} cal`;
-      document.getElementById('modal-live-price').textContent = `$${totalPrice.toFixed(2)}`;
-    }
-
-    function addCustomizedToCart(goStraightToReceipt) {
-      if (!customizingItem) return;
-      const { toppings, totalPrice, totalCal } = getCustomizedTotals();
-
-      const orderEntry = {
-        uid: Date.now() + Math.random(),
-        item: customizingItem,
-        toppings,
-        totalPrice,
-        totalCal
-      };
-
-      if (goStraightToReceipt) {
-        cart = [orderEntry];
-        closeCustomizeModal();
-        openReceiptFromCart();
-      } else {
-        cart.push(orderEntry);
-        closeCustomizeModal();
-        updateFloatingCartBar(true);
-        showToast(`Added ${customizingItem.name}`, customizingItem.emoji);
-      }
-    }
-
-    function updateFloatingCartBar(isMenuVisible) {
-      const bar = document.getElementById('floating-cart-bar');
-      if (!isMenuVisible || cart.length === 0) {
-        bar.classList.add('hidden');
-        return;
-      }
-      const total = cart.reduce((sum, entry) => sum + entry.totalPrice, 0);
-      document.getElementById('cart-count-badge').textContent = cart.length;
-      document.getElementById('cart-total-badge').textContent = `$${total.toFixed(2)}`;
-      bar.classList.remove('hidden');
-    }
-
-    // =========================================================
-    // 8. FAKE RECEIPT SCREEN & SHARE
-    // =========================================================
-    function openReceiptFromCart() {
-      if (cart.length === 0) return;
-      currentOrderNumber = `#CG-${Math.floor(1000 + Math.random() * 9000)}`;
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      const dateStr = now.toLocaleDateString([], { month: 'numeric', day: 'numeric' });
-
-      document.getElementById('receipt-order-num').textContent = `ORDER ${currentOrderNumber}`;
-      document.getElementById('receipt-timestamp').textContent = `${dateStr} ${timeStr}`;
-
-      const itemsContainer = document.getElementById('receipt-items');
-      itemsContainer.innerHTML = cart.map(entry => {
-        const toppingLines = entry.toppings.length
-          ? entry.toppings.map(t => `<div class="flex justify-between text-[10px] text-zinc-600 pl-3"><span>+ ${t.name}</span><span>$${t.price.toFixed(2)}</span></div>`).join('')
-          : `<div class="text-[10px] text-zinc-500 pl-3 italic">Standard build</div>`;
-        return `
-          <div>
-            <div class="flex justify-between font-bold text-zinc-900">
-              <span>1x ${entry.item.name}</span>
-              <span>$${entry.item.price.toFixed(2)}</span>
-            </div>
-            ${toppingLines}
-          </div>
-        `;
-      }).join('');
-
-      const subtotal = cart.reduce((s, e) => s + e.totalPrice, 0);
-      const totalCal = cart.reduce((s, e) => s + e.totalCal, 0);
-
-      document.getElementById('receipt-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-      document.getElementById('receipt-total').textContent = `$${subtotal.toFixed(2)}`;
-      document.getElementById('receipt-cal-saved').textContent = `${totalCal.toLocaleString()} cal`;
-
-      navigateTo('receipt');
-    }
-
-    function buildReceiptShareText() {
-      const subtotal = cart.reduce((s, e) => s + e.totalPrice, 0);
-      const totalCal = cart.reduce((s, e) => s + e.totalCal, 0);
-      const lines = cart.map(e => {
-        const tops = e.toppings.map(t => t.name).join(', ');
-        return `• ${e.item.name}${tops ? ` (+ ${tops})` : ''}`;
-      }).join('\n');
-
-      return `CRAVEGHOST RECEIPT ${currentOrderNumber}\n${lines}\n\nTotal Saved: $${subtotal.toFixed(2)}\nCalories Avoided: ${totalCal.toLocaleString()} cal\nCALORIES EATEN: 0 • REGRET: $0.00 👻`;
-    }
-
-    async function shareReceipt() {
-      const text = buildReceiptShareText();
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: `CraveGhost Order ${currentOrderNumber}`, text });
-          return;
-        } catch (e) { /* user cancelled or fallback */ }
-      }
-      copyTextFallback(text);
-      showToast('Receipt copied to clipboard!', '🧾');
-    }
-
-    // =========================================================
-    // 9. BITE-BY-BITE VIRTUAL EATING SIMULATOR
-    // =========================================================
-    function startEatingFlow() {
-      if (cart.length === 0) return;
-
-      // Combine cart summary for the eating session
-      const primary = cart[0];
-      const totalPrice = cart.reduce((s, e) => s + e.totalPrice, 0);
-      const totalCal = cart.reduce((s, e) => s + e.totalCal, 0);
-      const extraLabel = cart.length > 1 ? ` + ${cart.length - 1} more item${cart.length > 2 ? 's' : ''}` : '';
-      const allToppings = [...new Set(cart.flatMap(e => e.toppings.map(t => t.name)))];
-
-      sessionOrderSummary = {
-        emoji: primary.item.emoji,
-        kitchen: primary.item.kitchen,
-        name: primary.item.name + extraLabel,
-        toppingsText: allToppings.length ? `w/ ${allToppings.join(', ')}` : 'Classic build',
-        totalPrice,
-        totalCal
-      };
-
-      bitesTaken = 0;
-
-      document.getElementById('eating-kitchen-label').textContent = sessionOrderSummary.kitchen;
-      document.getElementById('eating-item-name').textContent = sessionOrderSummary.name;
-      document.getElementById('eating-item-toppings').textContent = sessionOrderSummary.toppingsText;
-      document.getElementById('food-main-emoji').textContent = sessionOrderSummary.emoji;
-      document.getElementById('bite-mask-svg').innerHTML = '';
-      document.getElementById('take-bite-btn').textContent = 'Take a Bite 😋';
-
-      updateEatingUI();
-      navigateTo('eating');
-    }
-
-    function updateEatingUI() {
-      const remainingPct = Math.round(((TOTAL_BITES - bitesTaken) / TOTAL_BITES) * 100);
-      const calSoFar = Math.round((bitesTaken / TOTAL_BITES) * sessionOrderSummary.totalCal);
-
-      document.getElementById('craving-meter-bar').style.width = `${remainingPct}%`;
-      document.getElementById('bite-counter-text').textContent = `Bite ${bitesTaken} of ${TOTAL_BITES}`;
-      document.getElementById('eating-live-cal').textContent = `${calSoFar.toLocaleString()} cal saved`;
-
-      const labelEl = document.getElementById('craving-meter-label');
-      if (remainingPct === 100) {
-        labelEl.textContent = '100% Hangry';
-        labelEl.className = 'text-ghost-coral';
-      } else if (remainingPct > 40) {
-        labelEl.textContent = `${remainingPct}% Craving`;
-        labelEl.className = 'text-amber-300';
-      } else if (remainingPct > 0) {
-        labelEl.textContent = `${remainingPct}% Almost There`;
-        labelEl.className = 'text-ghost-mint';
-      } else {
-        labelEl.textContent = '0% Satisfied! ✨';
-        labelEl.className = 'text-ghost-mint';
-      }
-    }
-
-    function spawnBiteFloat(text) {
-      const layer = document.getElementById('bite-fx-layer');
-      const el = document.createElement('div');
-      el.className = 'nom-float font-display font-black text-sm text-ghost-mint whitespace-nowrap drop-shadow-lg';
-      el.style.left = `${40 + Math.random() * 20}%`;
-      el.style.top = `${35 + Math.random() * 15}%`;
-      el.textContent = text;
-      layer.appendChild(el);
-      setTimeout(() => el.remove(), 880);
+    function playCrunch() {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = ctx.sampleRate * 0.12;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1400;
+        const gain = ctx.createGain();
+        gain.gain.value = 0.22;
+        src.connect(filter).connect(gain).connect(ctx.destination);
+        src.start();
+      } catch (e) {}
     }
 
     function takeBite() {
-      if (!sessionOrderSummary || bitesTaken >= TOTAL_BITES) return;
-
-      bitesTaken += 1;
-      const isFinal = bitesTaken === TOTAL_BITES;
-      playCrunchSound(isFinal);
-
-      // Animate food wrapper chomp
-      const wrapper = document.getElementById('food-visual-wrapper');
-      wrapper.classList.remove('animate-chomp');
-      void wrapper.offsetWidth;
-      wrapper.classList.add('animate-chomp');
-
-      // Punch a dark bite circle out of the food SVG overlay
-      const circleData = BITE_CIRCLES[bitesTaken - 1];
-      if (circleData) {
-        const svg = document.getElementById('bite-mask-svg');
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('cx', circleData.cx);
-        c.setAttribute('cy', circleData.cy);
-        c.setAttribute('r', circleData.r);
-        c.setAttribute('fill', '#111116');
-        svg.appendChild(c);
+      const { cals, price } = getOrderTotals();
+      const maxBites = BITE_POINTS.length;
+      if (bites >= maxBites) {
+        switchView('receipt');
+        return;
       }
 
-      // Floating micro-animation
-      const calChunk = Math.round(sessionOrderSummary.totalCal / TOTAL_BITES);
-      const words = ['NOM!', 'CRUNCH!', 'BUSSIN!', 'SO GOOD!'];
-      const msg = isFinal ? 'ALL GONE! 👻' : `${words[Math.floor(Math.random() * words.length)]} +${calChunk} cal saved`;
-      spawnBiteFloat(msg);
+      const [cx, cy, r] = BITE_POINTS[bites];
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', cy);
+      circle.setAttribute('r', r);
+      circle.setAttribute('fill', 'black');
+      document.getElementById('biteCutouts').appendChild(circle);
 
-      updateEatingUI();
+      bites++;
+      playCrunch();
 
-      if (isFinal) {
-        document.getElementById('take-bite-btn').textContent = 'Craving Ghosted! ✨';
-        setTimeout(() => finishCraving(), 550);
+      const perBiteCals = Math.round(cals / maxBites);
+      const perBitePrice = price / maxBites;
+      savedStats.cals += perBiteCals;
+      savedStats.money += perBitePrice;
+      updateGlobalStats();
+
+      const tag = document.createElement('div');
+      tag.className = 'float-tag';
+      tag.style.left = (25 + Math.random() * 50) + '%';
+      tag.style.top = (35 + Math.random() * 30) + '%';
+      tag.textContent = `+${perBiteCals} kcal avoided`;
+      document.getElementById('floatLayer').appendChild(tag);
+      setTimeout(() => tag.remove(), 1100);
+
+      updateMeter();
+      if (bites === maxBites) {
+        showToast('Craving crushed! View your receipt 👻');
       }
     }
 
-    function toggleAvatarCard() {
-      document.getElementById('avatar-preview-card').classList.toggle('hidden');
+    function updateMeter() {
+      const { cals, price } = getOrderTotals();
+      const maxBites = BITE_POINTS.length;
+      const pct = Math.round((bites / maxBites) * 100);
+      document.getElementById('meterPct').textContent = pct + '%';
+      document.getElementById('meterRing').style.background =
+        `conic-gradient(var(--accent) ${pct}%, var(--surface-elevated) ${pct}%)`;
+      document.getElementById('meterStatus').textContent =
+        pct === 0 ? 'Hangry' : pct < 100 ? 'Satisfied' : 'Crushed';
+      document.getElementById('sessionCals').textContent =
+        Math.round((cals * bites) / maxBites).toLocaleString() + ' kcal';
+      document.getElementById('sessionMoney').textContent =
+        '$' + ((price * bites) / maxBites).toFixed(2);
+      document.getElementById('biteBtn').textContent =
+        bites < maxBites ? `TAP TO TAKE BITE #${bites + 1}` : 'VIEW VICTORY RECEIPT 🧾';
+      renderReceipt();
     }
 
-    // =========================================================
-    // 10. VICTORY / BRAG ON SOCIALS SCREEN
-    // =========================================================
-    function finishCraving() {
-      // Persist to localStorage
-      stats.totalCal += sessionOrderSummary.totalCal;
-      stats.totalMoney += sessionOrderSummary.totalPrice;
-      stats.streak += 1;
-      saveStats();
-
-      document.getElementById('victory-emoji').textContent = sessionOrderSummary.emoji;
-      document.getElementById('victory-item-summary').textContent = sessionOrderSummary.name;
-      document.getElementById('victory-toppings-summary').textContent = sessionOrderSummary.toppingsText;
-      document.getElementById('victory-cal').textContent = sessionOrderSummary.totalCal.toLocaleString();
-      document.getElementById('victory-money').textContent = `$${sessionOrderSummary.totalPrice.toFixed(2)}`;
-      document.getElementById('victory-streak').textContent = `${stats.streak}🔥`;
-      document.getElementById('victory-alltime-money').textContent = `$${stats.totalMoney.toFixed(2)}`;
-
-      document.getElementById('brag-caption-preview').textContent = `"${buildBragCaption()}"`;
-
-      // Clear cart after finishing
-      cart = [];
-      navigateTo('victory');
+    function renderReceipt() {
+      const { item, cals, price, chosen } = getOrderTotals();
+      document.getElementById('receiptId').textContent = `ORDER ${orderId}`;
+      let html = `<div class="receipt-row"><span>${item.name}</span><span>$${item.basePrice.toFixed(2)}</span></div>`;
+      chosen.forEach(t => {
+        html += `<div class="receipt-row" style="color:#444;"><span>+ ${t.name}</span><span>+$${t.price.toFixed(2)}</span></div>`;
+      });
+      document.getElementById('receiptItems').innerHTML = html;
+      document.getElementById('recPrice').textContent = '$' + price.toFixed(2);
+      document.getElementById('recCals').textContent = cals.toLocaleString() + ' kcal';
+      document.getElementById('bragText').textContent =
+        `I just virtually ate a ${cals.toLocaleString()}-calorie ${item.name} for ZERO calories on CraveGhost! 👻 ($${price.toFixed(2)} saved)`;
     }
 
-    function buildBragCaption() {
-      const tops = sessionOrderSummary.toppingsText !== 'Classic build'
-        ? ` ${sessionOrderSummary.toppingsText}`
-        : '';
-      return `just housed a ${sessionOrderSummary.name}${tops} on CraveGhost... 0 calories eaten, $${sessionOrderSummary.totalPrice.toFixed(2)} saved. craving averted. 👻`;
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggle').textContent = soundOn ? '🔊 Crunch Sound ON' : '🔇 Crunch Sound OFF';
     }
 
-    function copyBragCaption() {
-      copyTextFallback(buildBragCaption());
-      showToast('Brag caption copied!', '📋');
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.getElementById('nav-' + name).classList.add('active');
+      if (name === 'receipt') renderReceipt();
     }
 
-    async function shareVictoryToSocials() {
-      const caption = buildBragCaption();
+    function copyBrag() {
+      const text = document.getElementById('bragText').textContent;
+      navigator.clipboard?.writeText(text);
+      showToast('Brag caption copied!');
+    }
+
+    function shareBrag() {
+      const text = document.getElementById('bragText').textContent;
       if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Craving Ghosted on CraveGhost', text: caption });
-          return;
-        } catch (e) { /* cancelled or fallback */ }
+        navigator.share({ title: 'CraveGhost Victory', text }).catch(() => {});
+      } else {
+        copyBrag();
       }
-      copyTextFallback(caption);
-      showToast('Copied for TikTok / IG Stories!', '📲');
     }
 
-    function ghostAnotherCraving() {
-      navigateTo('menu');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    // Update fake iPhone clock to current time
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('status-clock').textContent = now.toLocaleTimeString([], {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: false
-      }).replace(/^0/, '');
-    }
-
-    // =========================================================
-    // INIT
-    // =========================================================
-    loadStats();
-    renderCategoryPills();
-    renderMenuList();
-    updateClock();
-    setInterval(updateClock, 30000);
+    updateGlobalStats();
+    renderMenu();
+    updateMeter();
   </script>
 </body>
 </html>
